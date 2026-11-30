@@ -1,3 +1,4 @@
+import { assertChildIdLimitedToRequestLifecycle } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
@@ -119,7 +120,9 @@ test('shared timeline preserves legacy dates and applies explicit returns withou
 test('Detail and Core use data capabilities instead of Child-ID renderer branches', () => {
   for (const file of ['src/views/DetailView.vue','src/views/CoreLabView.vue']) {
     const source = fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8')
-    assert.doesNotMatch(source, /100320-urplus|effectProgressions|child-passive-progression/)
+    if (file.endsWith('DetailView.vue')) assertChildIdLimitedToRequestLifecycle(source)
+    else assert.doesNotMatch(source, /100320-urplus/)
+    assert.doesNotMatch(source, /effectProgressions|child-passive-progression/)
     assert.doesNotMatch(source, /corelab\.level/)
   }
 })

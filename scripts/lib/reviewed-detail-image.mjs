@@ -10,18 +10,19 @@ export async function getReviewedDetailImage(character, readMetadata) {
     throw new Error(`Invalid reviewed intrinsic dimensions: ${character.id}`)
   }
   const variants = String(character.imageSrcset).split(',').map(part => {
-    const match = part.trim().match(/^(\/Characters\/optimized\/[^\s,?#]+\.webp)\s+(\d+)w$/)
+    const match = part.trim().match(/^(\/Characters\/(optimized|Full_Background)\/[^\s,?#]+\.webp)\s+(\d+)w$/)
     if (!match || decodeURIComponent(match[1]).split('/').includes('..')) {
       throw new Error(`Invalid reviewed srcset: ${character.id}`)
     }
-    return { url: match[1], width: Number(match[2]) }
+    return { url: match[1], width: Number(match[3]), directory: match[2] }
   })
   if (variants.length < 2 || new Set(variants.map(v => v.width)).size !== variants.length ||
       variants.some((v, i) => v.width <= 0 || (i > 0 && v.width <= variants[i - 1].width))) {
     throw new Error(`Invalid reviewed responsive widths: ${character.id}`)
   }
   const largest = variants.at(-1)
-  if (character.imageURL !== largest.url || character.imageWidth !== largest.width) {
+  if (variants.slice(0, -1).some(variant => variant.directory !== 'optimized') ||
+      character.imageURL !== largest.url || character.imageWidth !== largest.width) {
     throw new Error(`Reviewed fallback must be the full-size artwork: ${character.id}`)
   }
   for (const variant of variants) {

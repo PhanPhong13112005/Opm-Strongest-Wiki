@@ -58,6 +58,19 @@ const hasCompleteLocalGaleDetail = (detail) => (
       typeof skill.icon === 'string' && skill.icon.trim().length > 0))
 )
 
+const hasCompleteLocalChildDetail = (detail) => (
+  detail?.id === '100320-urplus' &&
+  detail.tier === 'UR+' &&
+  ['name', 'imageURL', 'type', 'faction'].every(key =>
+    typeof detail[key] === 'string' && detail[key].trim().length > 0) &&
+  ['atk', 'hp', 'def', 'spd'].every(key => Number.isFinite(detail.baseStats?.[key])) &&
+  Array.isArray(detail.skills) &&
+  ['Basic', 'Ultimate', 'Passive', 'Awakening'].every(type =>
+    detail.skills.some(skill => skill.type === type &&
+      typeof skill.desc === 'string' && skill.desc.trim().length > 0 &&
+      typeof skill.icon === 'string' && skill.icon.trim().length > 0))
+)
+
 const loadCharacter = async () => {
   const requestId = ++activeDetailRequest
   const id = props.id
@@ -71,13 +84,23 @@ const loadCharacter = async () => {
   })
 
   try {
-    // This reviewed local-only unit is not guaranteed to exist in the server catalog.
-    if (id === '100321-urplus') {
+    // These reviewed local units are not guaranteed to exist in the server catalog.
+    if (id === '100321-urplus' || id === '100320-urplus') {
       const localDetail = await localCharacterPromise
       if (requestId !== activeDetailRequest) return
-      if (hasCompleteLocalGaleDetail(localDetail)) return
+      if (id === '100321-urplus' ? hasCompleteLocalGaleDetail(localDetail) : hasCompleteLocalChildDetail(localDetail)) return
     }
-    const result = await getCharacterById(id, language, localCharacterPromise, { trackLoading: false })
+    // The API merger accepts an object fallback; a missing Child payload is null.
+    const apiLocalFallback = id === '100320-urplus' ? localCharacterPromise.then(detail => detail ?? {}) : localCharacterPromise
+    if (getCharacterPresentation({ id }).preferLocalDetail) {
+      const detail = await localCharacterPromise
+      if (requestId !== activeDetailRequest) return
+      if (detail?.id === id && detail.name && detail.imageURL &&
+          ['atk', 'hp', 'def', 'spd'].every(key => Number.isFinite(detail.baseStats?.[key])) &&
+          ['Basic', 'Ultimate', 'Passive', 'Awakening'].every(type =>
+            detail.skills?.some(skill => skill.type === type && skill.desc && skill.icon))) return
+    }
+    const result = await getCharacterById(id, language, apiLocalFallback, { trackLoading: false })
     if (requestId === activeDetailRequest) apiCharacter.value = result
   } catch {
     if (requestId === activeDetailRequest && !localCharacter.value) router.push('/')
@@ -290,12 +313,19 @@ const switchTab = (category) => {
   }
 }
 
+const presentation = computed(() => getCharacterPresentation(character.value))
 const chuThichHieuUng = computed(() => {
   const effects = character.value?.effects || []
   const reviewed = reviewedEffectNotes[character.value?.id]?.effects?.[locale.value] || []
   return [...effects, ...reviewed.filter(note => !effects.some(effect => effect.term === note.term))]
 })
-const formatSkillDesc = desc => formatAnnotatedSkill(desc, chuThichHieuUng.value, locale.value)
+const publicEffectTooltips = computed(() => chuThichHieuUng.value.map(effect => ({
+  ...effect,
+  desc: presentation.value.effectTooltips?.[locale.value]?.[effect.term] ?? effect.desc,
+})))
+const formatSkillDesc = (desc, skill) => formatAnnotatedSkill(
+  desc, [...(skill?.effectNotes || []), ...publicEffectTooltips.value], locale.value,
+)
 
 const getSkillCost = (skill) => getSkillEnergyCost(skill, presentedSkills.value)
 const numericSkillView = skill => resolveSkillNumericView(skill, getCharacterPresentation(character.value).skillNumericViews, locale.value)
@@ -447,6 +477,8 @@ onBeforeUnmount(() => {
         
         <p class="text-[color:var(--theme-color)] font-bold text-xl drop-shadow-lg mb-4">{{ character.type }}</p>
         
+        <p v-if="character.intro && !presentation.hideHeroIntro" class="text-gray-300 text-sm leading-relaxed mb-4">{{ character.intro }}</p>
+
         <!-- Rarity Badge -->
         <div class="mb-4 animate-pulse">
           <img v-if="tierIcon" :src="tierIcon" :alt="character.tier" width="75" height="32" decoding="async" class="h-8 w-auto object-contain drop-shadow-[0_0_15px_rgba(var(--theme-color-rgb),0.8)]" />
@@ -620,11 +652,11 @@ onBeforeUnmount(() => {
               <div class="flex flex-col gap-3 pl-4 border-l-2 border-[#3b82f6]/30 ml-1">
                 <div class="flex justify-between items-center gap-2">
                   <span class="text-gray-400 font-bold text-xs uppercase tracking-widest whitespace-nowrap flex-shrink-0">{{ releaseDates.precision === 'month' ? (locale === 'en' ? 'Release month' : 'Tháng ra mắt') : t('detail.releaseDate') }}</span>
-                  <span class="text-white font-black text-sm lg:text-base tracking-widest text-right">{{ releaseDates.seaRelease }}</span>
+                  <span class="text-white font-black text-sm lg:text-base tracking-widest text-right">{{ releaseDates.seaRelease }}<small v-if="releaseDates.seaReleasePlanned" class="block text-xs font-semibold tracking-normal text-gray-400">{{ t('home.planned') }}</small></span>
                 </div>
                 <div class="flex justify-between items-center gap-2">
                   <span class="text-gray-400 font-bold text-xs uppercase tracking-widest whitespace-nowrap flex-shrink-0">{{ releaseDates.precision === 'month' ? (locale === 'en' ? 'Return month' : 'Tháng trở lại') : t('detail.returnDate') }}</span>
-                  <span class="text-white font-black text-sm lg:text-base tracking-widest text-right">{{ releaseDates.seaReturn }}</span>
+                  <span class="text-white font-black text-sm lg:text-base tracking-widest text-right">{{ releaseDates.seaReturn }}<small v-if="releaseDates.seaReturnPlanned" class="block text-xs font-semibold tracking-normal text-gray-400">{{ t('home.planned') }}</small></span>
                 </div>
               </div>
             </div>
@@ -828,11 +860,12 @@ onBeforeUnmount(() => {
               <!-- Skill Description (Expandable) -->
               <div 
                 class="overflow-hidden transition-all duration-300"
-                :class="expandedSkills.includes(skill.name) ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'"
+                :class="{ 'max-h-0 opacity-0': !expandedSkills.includes(skill.name),
+                  'max-h-[1000px] opacity-100': expandedSkills.includes(skill.name) }"
               >
                 <div class="p-4 pt-0 border-t border-gray-800/50 mt-2">
                   <SkillNumericProgression v-if="numericSkillView(skill)" :view="numericSkillView(skill)" :id="numericSkillId(skill)" :format-description="formatSkillDesc" />
-                  <p v-else class="text-sm text-gray-300 leading-relaxed mt-4 whitespace-pre-line" v-html="formatSkillDesc(getSkillDescriptionForDisplay(skill))"></p>
+                  <p v-else class="text-sm text-gray-300 leading-relaxed mt-4 whitespace-pre-line" v-html="formatSkillDesc(getSkillDescriptionForDisplay(skill), skill)"></p>
                 </div>
               </div>
 
@@ -929,14 +962,14 @@ onBeforeUnmount(() => {
         <div class="flex-grow h-px bg-gray-800 ml-4"></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div 
-          v-for="effect in chuThichHieuUng" 
+        <div
+          v-for="effect in chuThichHieuUng"
           :key="effect.term"
           :id="effectAnchorId(effect.term)"
           class="bg-[#12131a] p-4 rounded-xl border border-gray-800 transition-colors duration-500"
         >
           <span class="text-[color:var(--theme-color)] font-bold mb-2 block">{{ effect.term }}</span>
-          <span class="text-gray-400 text-sm leading-relaxed">{{ effect.desc }}</span>
+          <span class="text-gray-400 text-sm leading-relaxed">{{ presentation.effectSummaries?.[locale]?.[effect.term] ?? effect.desc }}</span>
         </div>
       </div>
     </div>

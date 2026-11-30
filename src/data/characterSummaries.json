@@ -3235,6 +3235,24 @@
       "keepsakeIcon": "/Keepsake/Subterranean Brute (N)/Keepsake_N.png",
       "cardClassIcon": "/Characters/card-icons/200027-n-class.webp",
       "cardKeepsakeIcon": "/Characters/card-icons/200027-n-keepsake.webp"
+    },
+    {
+      "id": "100322-urplus",
+      "name": "Phượng Hoàng",
+      "tier": "UR+",
+      "type": "Tâm Linh",
+      "faction": "Quái Nhân",
+      "roles": [
+        "Tái Sinh Cường Hóa · Thiêu Đốt Cực Hạn"
+      ],
+      "classLevel": "Dragon",
+      "classIcon": "/Class/Dragon.png",
+      "releaseSea": "01/04/2027",
+      "releaseTrung": "01/12/2026",
+      "imageURL": "/Characters/optimized/100322-urplus-360.webp",
+      "cardClassIcon": "/Characters/card-icons/100322-urplus-class.webp",
+      "cardKeepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp",
+      "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp"
     }
   ],
   "en": [
@@ -6473,6 +6491,24 @@
       "keepsakeIcon": "/Keepsake/Subterranean Brute (N)/Keepsake_N.png",
       "cardClassIcon": "/Characters/card-icons/200027-n-class.webp",
       "cardKeepsakeIcon": "/Characters/card-icons/200027-n-keepsake.webp"
+    },
+    {
+      "id": "100322-urplus",
+      "name": "Phoenix Man",
+      "tier": "UR+",
+      "type": "Esper",
+      "faction": "Monster",
+      "roles": [
+        "Enhanced Rebirth · Extreme Burn"
+      ],
+      "classLevel": "Dragon",
+      "classIcon": "/Class/Dragon.png",
+      "releaseSea": "01/04/2027",
+      "releaseTrung": "01/12/2026",
+      "imageURL": "/Characters/optimized/100322-urplus-360.webp",
+      "cardClassIcon": "/Characters/card-icons/100322-urplus-class.webp",
+      "cardKeepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp",
+      "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp"
     }
   ]
 }

@@ -12,6 +12,7 @@ const localize = (row, language) => {
   }
 }
 
+const isCommunityMonthPlan = row => row.verificationStatus === 'community-month-local-date'
 const scheduleKey = (row) => `${row.server}|${row.date}|${row.sortOrder}`
 
 const mergeReleaseSchedule = (apiRows, language) => {
@@ -20,7 +21,7 @@ const mergeReleaseSchedule = (apiRows, language) => {
   const localRows = fallbackSchedule.filter(row => row.datePrecision !== 'month').map(row => localize(row, language))
   // Replace a stale API date by the owner's event identity, not by its old date.
   const eventKey = row => `${row.characterId}|${row.server}|${row.isReturn}`
-  const approvedEvents = new Map(localRows.filter(row => row.source === 'owner').map(row => [eventKey(row), row]))
+  const approvedEvents = new Map(localRows.filter(row => row.source === 'owner' || isCommunityMonthPlan(row)).map(row => [eventKey(row), row]))
   apiRows = [...new Map(apiRows.map(row => {
     const approved = approvedEvents.get(eventKey(row))
     const resolved = approved ? { ...row, ...approved } : row
@@ -45,8 +46,12 @@ const mergeReleaseSchedule = (apiRows, language) => {
     return row
   })
 
+  const mergedEvents = new Set(merged.map(eventKey))
   for (const localRow of localRows) {
-    if (!apiKeys.has(scheduleKey(localRow))) merged.push(localRow)
+    if (!apiKeys.has(scheduleKey(localRow)) ||
+        (isCommunityMonthPlan(localRow) && !mergedEvents.has(eventKey(localRow)))) {
+      merged.push(localRow)
+    }
   }
 
   return merged

@@ -1,3 +1,4 @@
+import { assertChildIdLimitedToRequestLifecycle, assertPhoenixCatalog, assertPhoenixSchedule, phoenixId } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -129,11 +130,10 @@ test('Child revision preserves every other catalog row and English source mechan
   const approved = '3f838ff9dd5145e2257b20d51b59da604c558c4a'
   for (const relativePath of ['src/data/characters.json', 'src/data/characters_en.json']) {
     const currentRows = readJson(relativePath)
-    assert.equal(currentRows.length, 180)
-    assert.equal(new Set(currentRows.map(row => row.id)).size, 180)
+    assertPhoenixCatalog(currentRows, relativePath.endsWith('characters_en.json') ? 'en' : 'vi')
     assert.equal(currentRows.filter(row => row.id === '100321-urplus').length, 1)
     assert.deepEqual(new Set(currentRows.map(row => row.id)), new Set(readJson(relativePath.endsWith('characters_en.json') ? 'src/data/characters.json' : 'src/data/characters_en.json').map(row => row.id)))
-    const rows = currentRows.filter(row => row.id !== '100321-urplus')
+    const rows = currentRows.filter(row => row.id !== '100321-urplus' && row.id !== phoenixId)
     assert.equal(rows.length, 179)
     assert.equal(new Set(rows.map(row => row.id)).size, 179)
     assert.deepEqual(rows.filter(row => row.id !== id), gitJson(base, relativePath))
@@ -160,7 +160,7 @@ test('Child revision preserves every other catalog row and English source mechan
     }
   }
   for (const language of ['vi', 'en']) {
-    const rows = readJson('src/data/characterSummaries.json')[language].filter(row => row.id !== '100321-urplus')
+    const rows = readJson('src/data/characterSummaries.json')[language].filter(row => row.id !== '100321-urplus' && row.id !== phoenixId)
     assert.equal(rows.length, 179)
     assert.deepEqual(rows.filter(row => row.id !== id), gitJson(base, 'src/data/characterSummaries.json')[language])
     const summary = rows.find(row => row.id === id)
@@ -219,9 +219,10 @@ test('Child passive states use generic cards and awakening retains only supporte
     assert.doesNotMatch(JSON.stringify(character.skills), /(?:lose|consume|remove|cost|start with)[^.!\n]{0,25}(?:2|two)\s+Energy|(?:mất|tiêu hao|tiêu thụ|trừ)\s*2\s*(?:nộ|Năng Lượng)|[-−]2\s*(?:Energy|nộ|Năng Lượng)/i)
   }
   const detail = fs.readFileSync(path.join(root, 'src/views/DetailView.vue'), 'utf8')
-  assert.doesNotMatch(detail, /100320-urplus|child-passive-progression|effectProgressions|skill\.progression/)
+  assertChildIdLimitedToRequestLifecycle(detail)
+  assert.doesNotMatch(detail, /child-passive-progression|effectProgressions|skill\.progression/)
   assert.match(detail, /getPassiveUpgradeTone.*from '\.\.\/utils\/skillPresentation'/)
-  assert.match(detail, /formatSkillDesc\(getSkillDescriptionForDisplay\(skill\)\)/)
+  assert.match(detail, /formatSkillDesc\(getSkillDescriptionForDisplay\(skill\), skill\)/)
   const vi = charactersVi.find(row => row.id === id)
   assert.doesNotMatch(JSON.stringify(vi.skills), /Deals|Grants|Upon entering|At battle start|Gain \d|Updating\./)
 })
@@ -304,12 +305,12 @@ test('revised Child detail bypasses the old payload cache without changing other
 test('Child four canonical history events preserve every other bundled record unchanged', () => {
   const schedule=readJson('src/data/releaseSchedule.json')
   const base=JSON.parse(execFileSync('git',['show','8506f7b7ea3cca8d934d86e071c72af327860e97:src/data/releaseSchedule.json'],{cwd:root,encoding:'utf8'}))
-  assert.deepEqual(schedule.filter(row=>row.characterId!==id && row.characterId!=='100321-urplus'),base.concat(readJson('tests/fixtures/home-octnov-history-review.json').additions).map(row=>readJson('tests/fixtures/homeless-return-owner-correction.json').transitions.find(t=>t.characterId===row.characterId&&t.server===row.server&&t.isReturn===row.isReturn)?.after||row))
+  assert.deepEqual(assertPhoenixSchedule(schedule).filter(row=>row.characterId!==id && row.characterId!=='100321-urplus'),base.concat(readJson('tests/fixtures/home-octnov-history-review.json').additions).map(row=>readJson('tests/fixtures/homeless-return-owner-correction.json').transitions.find(t=>t.characterId===row.characterId&&t.server===row.server&&t.isReturn===row.isReturn)?.after||row))
   assert.deepEqual(schedule.filter(row=>row.characterId==='100321-urplus').map(row=>[row.server,row.date,row.isReturn]),[['CN','2026-11-01',false],['SEA','2027-03-15',false],['CN','2027-01-15',true],['SEA','2027-05-15',true]])
   assert.deepEqual(schedule.filter(row=>row.characterId===id).map(row=>[row.server,row.date,row.isReturn]),[['CN','2026-10-01',false],['CN','2026-12-15',true],['SEA','2027-02-01',false],['SEA','2027-04-15',true]])
-  assert.equal(schedule.length,32)
-  assert.equal(schedule.filter(row=>row.datePrecision!=='month').length,32)
-  assert.equal(new Set(schedule.map(row=>`${row.server}|${row.datePrecision==='month'?row.yearMonth:row.date}|${row.sortOrder}`)).size,32)
+  assert.equal(schedule.length,38)
+  assert.equal(schedule.filter(row=>row.datePrecision!=='month').length,38)
+  assert.equal(new Set(schedule.map(row=>`${row.server}|${row.datePrecision==='month'?row.yearMonth:row.date}|${row.sortOrder}`)).size,38)
 })
 
 test('production-base schedule merge appends Child once and deduplicates an API-provided Child key', () => {
@@ -319,12 +320,12 @@ test('production-base schedule merge appends Child once and deduplicates an API-
   const merge=new Function('fallbackSchedule',implementation+'\nreturn mergeReleaseSchedule')(schedule)
   // Synthetic API rows exercise the real merge; not a production snapshot.
   const api=schedule.filter(row=>row.characterId!==id).concat([1,2,3].map(n=>({server:'CN',date:`2028-0${n}-01`,sortOrder:1,characterId:'synthetic-api-only',isReturn:false})))
-  assert.equal(api.length,31)
-  assert.equal(api.filter(row=>row.datePrecision!=='month').length,31)
+  assert.equal(api.length,37)
+  assert.equal(api.filter(row=>row.datePrecision!=='month').length,37)
   const merged=merge(api,'vi')
-  assert.equal(merged.length,35)
+  assert.equal(merged.length,41)
   assert.equal(merged.filter(row=>row.characterId===id).length,4)
   const alreadyPresent=merge([...api,schedule.find(row=>row.characterId===id)],'en')
-  assert.equal(alreadyPresent.length,35)
+  assert.equal(alreadyPresent.length,41)
   assert.equal(alreadyPresent.filter(row=>row.characterId===id).length,4)
 })

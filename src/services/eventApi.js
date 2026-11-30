@@ -1,6 +1,8 @@
 import { requestApiCached } from './apiClient'
 
-const mergeLocalizedEvent = (event, localEvent = {}, language = 'vi') => ({
+const isLocalMilestone = event => event?.datePrecision === 'milestone-only'
+
+const mergeLocalizedEvent = (event, localEvent = {}, language = 'vi') => isLocalMilestone(localEvent) ? localEvent : ({
   ...localEvent,
   id: event.id,
   titleVi: language === 'vi' ? event.title : localEvent.titleVi,
@@ -44,6 +46,7 @@ export const getEvents = async ({ localEvents = [], ...query }) => {
 }
 
 export const getEventById = async (id, language, localEvent) => {
+  if (isLocalMilestone(localEvent)) return localEvent
   try {
     const result = await requestApiCached(`api/events/${encodeURIComponent(id)}`, { language })
     return {

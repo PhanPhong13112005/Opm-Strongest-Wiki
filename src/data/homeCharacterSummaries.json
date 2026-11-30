@@ -130,6 +130,16 @@
       "libraryFeatured": true,
       "classLevel": "Dragon",
       "classIcon": "/Class/Dragon.png"
+    },
+    "100322-urplus": {
+      "id": "100322-urplus",
+      "name": "Phượng Hoàng",
+      "tier": "UR+",
+      "type": "Tâm Linh",
+      "faction": "Quái Nhân",
+      "roles": [
+        "Tái Sinh Cường Hóa · Thiêu Đốt Cực Hạn"
+      ]
     }
   },
   "en": {
@@ -263,6 +273,16 @@
       "libraryFeatured": true,
       "classLevel": "Dragon",
       "classIcon": "/Class/Dragon.png"
+    },
+    "100322-urplus": {
+      "id": "100322-urplus",
+      "name": "Phoenix Man",
+      "tier": "UR+",
+      "type": "Esper",
+      "faction": "Monster",
+      "roles": [
+        "Enhanced Rebirth · Extreme Burn"
+      ]
     }
   }
 }

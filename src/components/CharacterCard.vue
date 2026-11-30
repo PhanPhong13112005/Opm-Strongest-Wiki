@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { safeAssetUrl } from '../utils/assetUrl'
-import { getCharacterBackground, getCharacterKeepsakeIcon } from '../utils/characterPresentation'
+import { getCharacterBackground, getCharacterKeepsakeIcon, getCharacterPresentation } from '../utils/characterPresentation'
 
 const props = defineProps({
   character: {
@@ -11,6 +11,7 @@ const props = defineProps({
 })
 
 const safeUrl = safeAssetUrl
+const cardBackground = computed(() => getCharacterPresentation(props.character).cardBackground)
 
 const resolvedImage = computed(() => {
   const filename = props.character.avatarURL || props.character.imageURL
@@ -119,14 +120,14 @@ const keepsakeIcon = computed(() => {
 </script>
 
 <template>
-  <div class="relative group cursor-pointer w-full bg-[#161719] border border-white/5 rounded-xl p-2 transition-transform duration-300 hover:scale-[1.03] hover:border-white/10 hover:shadow-xl">
+  <div class="relative group cursor-pointer w-full bg-[#161719] border border-white/5 rounded-xl p-2 transition-transform duration-300 hover:scale-[1.03] hover:border-white/10 hover:shadow-xl" :style="{ backgroundColor: cardBackground }">
     
     <div class="flex gap-2">
       <!-- Left side: Avatar with frame -->
       <div class="flex-1 relative aspect-square rounded-md overflow-hidden bg-transparent flex items-center justify-center">
         <!-- Frame background (z-0) -->
         <img 
-          v-if="frameBg"
+          v-if="frameBg && !cardBackground"
           :src="frameBg"
           loading="lazy"
           class="absolute inset-0 w-full h-full object-fill z-0 pointer-events-none"
@@ -134,7 +135,7 @@ const keepsakeIcon = computed(() => {
         />
         
         <!-- Character Avatar (z-10) wrapped to prevent zoom spill -->
-        <div class="absolute w-[88%] h-[88%] overflow-hidden rounded-sm z-10" :style="{ backgroundColor: getCharacterBackground(character) }" data-character-artwork>
+        <div class="absolute w-[88%] h-[88%] overflow-hidden rounded-sm z-10" :style="{ backgroundColor: cardBackground || getCharacterBackground(character) }" data-character-artwork>
           <img 
             :src="resolvedImage" 
             :alt="character.name" 
@@ -142,7 +143,8 @@ const keepsakeIcon = computed(() => {
             decoding="async"
             width="360"
             height="360"
-            class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+            class="w-full h-full"
+            :class="getCharacterPresentation(character).cardImageFit === 'contain' ? 'object-contain object-center' : 'object-cover object-top transition-transform duration-500 group-hover:scale-110'"
             onerror="this.src='https://placehold.co/400x400/222/555?text=OPM'"
           />
         </div>

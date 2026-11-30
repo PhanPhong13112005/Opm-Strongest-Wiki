@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const events = JSON.parse(fs.readFileSync(path.join(root, 'src/data/events.json'), 'utf8'))
@@ -31,6 +32,13 @@ test('event image dimension manifest covers every referenced image without stale
 
     const relativePath = decodeURIComponent(imageUrl).replace(/^\/+/, '')
     assert.ok(fs.existsSync(path.join(root, 'public', relativePath)), imageUrl)
+  }
+})
+
+test('December event banner dimensions reflect the actual images', async () => {
+  for (const image of ["/Characters/Full_Background/Black_Sperm_Ur_plus.png","/Characters/Full_Background/Child_URplus.png","/Characters/Full_Background/Phoenix_Man_URplus.webp","/Characters/Full_Background/Rover_URplus.png"]) {
+    const { width, height } = await sharp(path.join(root, 'public', image)).metadata()
+    assert.deepEqual(manifest.images[image], { width, height }, image)
   }
 })
 

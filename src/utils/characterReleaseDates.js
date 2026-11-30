@@ -77,7 +77,8 @@ export const getCharacterReleaseDates = (character, releaseSchedule = [], pendin
 
   // Explicit owner-approved ISO events override legacy/inferred fields by stable ID.
   // Other characters retain the existing legacy timeline behavior.
-  const events = releaseSchedule.filter(row => row.characterId === character.id && row.source === 'owner')
+  const planningRows = releaseSchedule.filter(row => row.characterId === character.id && row.verificationStatus === 'community-month-local-date')
+  const events = releaseSchedule.filter(row => row.characterId === character.id && row.source === 'owner').concat(planningRows)
   const monthEvents = events.filter(row => row.datePrecision === 'month' && /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(row.yearMonth || '') && !row.date)
   const eventDate = (server, isReturn) => {
     const exact = events.find(row => row.server === server && row.isReturn === isReturn && formatScheduleDate(row.date))
@@ -104,6 +105,8 @@ export const getCharacterReleaseDates = (character, releaseSchedule = [], pendin
     trungReturn: tReturn,
     seaRelease: sRelease,
     seaReturn: sReturn,
+    ...(planningRows.some(row => row.server === 'SEA' && !row.isReturn) ? { seaReleasePlanned: true } : {}),
+    ...(planningRows.some(row => row.server === 'SEA' && row.isReturn) ? { seaReturnPlanned: true } : {}),
     ...(monthEvents.length ? { precision: 'month' } : {})
   }
 }

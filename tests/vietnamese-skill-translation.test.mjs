@@ -1,3 +1,4 @@
+import { assertPhoenixCatalog } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -40,6 +41,13 @@ function readTranslationGlossary() {
 }
 
 const translationGlossary = readTranslationGlossary()
+const effectTranslations = JSON.parse(fs.readFileSync(path.join(root, 'src/data/characterEffectTranslations.json'), 'utf8'))
+for (const [source, target] of Object.entries(effectTranslations.global)) {
+  const key = source.toLocaleLowerCase('en')
+  assert.ok(!translationGlossary.has(key), source)
+  translationGlossary.set(key, target)
+}
+const glossaryTerm = (id, term) => effectTranslations.byCharacter[id]?.[term] || translationGlossary.get(term.toLowerCase())
 // Child-only source aliases; no blanket exemption for Child prose.
 const childTerms = new Map([
   ['energy reduction', 'Giảm Năng Lượng'],
@@ -47,7 +55,8 @@ const childTerms = new Map([
 ])
 
 test('Vietnamese descriptions stay aligned with every English skill row', () => {
-  assert.equal(viCatalog.length, 180)
+  assertPhoenixCatalog(viCatalog, 'vi')
+  assertPhoenixCatalog(enCatalog, 'en')
   assert.equal(enCatalog.length, viCatalog.length)
 
   for (const englishCharacter of enCatalog) {
@@ -70,7 +79,7 @@ test('every English effect tag has an explicit Vietnamese glossary entry', () =>
   const missing = []
   for (const character of enCatalog) character.skills.forEach((skill, index) => {
     for (const term of effectTerms(skill.desc)) {
-      if (!translationGlossary.has(term.toLocaleLowerCase('en')) &&
+      if (!glossaryTerm(character.id, term) &&
           !(character.id === '100320-urplus' && childTerms.has(term.toLowerCase()))) {
         missing.push(`${character.id}/${index}: [${term}]`)
       }
@@ -96,7 +105,7 @@ test('Vietnamese descriptions do not retain translated English effect tags or kn
       const vietnameseDescription = vietnameseCharacter.skills[index].desc
       for (const match of String(englishSkill.desc || '').matchAll(/\[([^\]]+)\]/g)) {
         const englishTerm = match[1].trim()
-        const vietnameseTerm = translationGlossary.get(englishTerm.toLocaleLowerCase('en')) ||
+        const vietnameseTerm = glossaryTerm(englishCharacter.id, englishTerm) ||
           (englishCharacter.id === '100320-urplus' ? childTerms.get(englishTerm.toLowerCase()) : undefined)
         if (vietnameseTerm && vietnameseTerm !== englishTerm) {
           assert.ok(

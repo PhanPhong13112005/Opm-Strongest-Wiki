@@ -1,0 +1,19 @@
+{
+  "global": {
+    "Extreme Burn": "Thiêu Đốt Cực Hạn",
+    "Specialized DoT Increase": "Gia Tăng Sát Thương DOT Chuyên Biệt",
+    "Specialized DoT Reduction": "Giảm Sát Thương DOT Chuyên Biệt",
+    "Invincibility": "Bất Tử",
+    "Extreme Unyielding Turn Reduction": "Giảm Số Lượt Bất Khuất Cực Hạn",
+    "Battle Prep": "Sẵn Sàng Chiến Đấu",
+    "Basic Debuffs": "Hiệu Ứng Bất Lợi Cơ Bản",
+    "Frenzy": "Cuồng Nộ",
+    "Burning Soul": "Thiêu Đốt Linh Hồn"
+  },
+  "byCharacter": {
+    "100322-urplus": {
+      "Re-Battle": "Tái Chiến",
+      "Resurrection": "Tái Sinh"
+    }
+  }
+}

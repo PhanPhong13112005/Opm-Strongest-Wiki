@@ -1,3 +1,4 @@
+import { assertPhoenixSchedule, phoenixId } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -90,7 +91,7 @@ const originalCharacterIds = [
   "200031-n", "200033-n", "blacksperm-urplus", "homeless-emperor-urplus",
 ]
 const approvedNewCharacterId = '100321-urplus'
-const expectedCharacterIds = [...originalCharacterIds, approvedNewCharacterId].sort()
+const expectedCharacterIds = [...originalCharacterIds, approvedNewCharacterId, phoenixId].sort()
 const assertCharacterCatalogIds = records => {
   const ids = records.map(record => record.id)
   assert.equal(originalCharacterIds.length, 179)
@@ -98,6 +99,7 @@ const assertCharacterCatalogIds = records => {
   assert.equal(new Set(ids).size, ids.length, 'duplicate character ID')
   assert.deepEqual([...ids].sort(), expectedCharacterIds, 'original IDs plus exactly the approved new ID')
   assert.equal(ids.filter(id => id === approvedNewCharacterId).length, 1)
+  assert.equal(ids.filter(id => id === phoenixId).length, 1)
 }
 
 const coreLab = readJson('src/data/coreLab.json')
@@ -303,6 +305,14 @@ test('Vietnamese character names and effects match the completed localization gu
   assert.equal(effectMappings.get('Base HP Increase'), 'Tăng HP Cơ Bản')
   assert.equal(effectMappings.get('Dual Extreme Kill Formation'), 'Song Cực Sát Trận')
   assert.equal(characterNames.size, 178)
+  const supplemental = readJson('src/data/characterEffectTranslations.json')
+  for (const [term, vi] of Object.entries(supplemental.global)) {
+    assert.ok(![...effectMappings.keys()].some(key => key.toLowerCase() === term.toLowerCase()), term)
+    effectMappings.set(term, vi)
+    localizedEffectNames.add(vi)
+  }
+  characterNames.set(phoenixId, 'Phượng Hoàng')
+  assert.equal(englishById.get(phoenixId)?.name, 'Phoenix Man')
   // The unchanged guide covers the original catalog. Child has dedicated
   // translation/source tests; its unapproved effect name remains a source label.
   characterNames.set('100320-urplus', 'Đồng Đế')
@@ -328,7 +338,7 @@ test('Vietnamese character names and effects match the completed localization gu
 
     for (let index = 0; index < (englishCharacter.effects?.length || 0); index += 1) {
       const source = String(englishCharacter.effects[index].term || '').replace(/^\[/, '').replace(/\]$/, '')
-      const target = effectMappings.get(source) || (localizedEffectNames.has(source) ? source : '')
+      const target = supplemental.byCharacter[character.id]?.[source] || effectMappings.get(source) || (localizedEffectNames.has(source) ? source : '')
       // The name is owner-approved editorial VI; its gameplay definition remains pending.
       // Keep both locale labels and every pending damage/source guard explicit.
       if (character.id === approvedNewCharacterId && source === 'Protection') {
@@ -469,7 +479,9 @@ test('character pages restore local entries missing from a stale production API'
   assert.equal(reconciled.source, 'hybrid')
   assert.equal(reconciled.totalCount, charactersVi.length)
   assert.equal(reconciled.items[0].id, '100321-urplus')
-  assert.equal(reconciled.items[1].id, '100320-urplus')
+  assert.equal(reconciled.items[1].id, phoenixId)
+  assert.equal(reconciled.items[2].id, '100320-urplus')
+  assert.ok(!staleApiItems.some(character => character.id === phoenixId))
   assert.ok(reconciled.items.some(character => character.id === 'homeless-emperor-urplus'))
   assert.ok(reconciled.items.some(character => character.id === 'blacksperm-urplus'))
   assert.equal(reconciled.items.find(character => character.id === '100013-urplus').name, 'Zombieman do Admin chỉnh sửa')
@@ -478,6 +490,11 @@ test('character pages restore local entries missing from a stale production API'
     items: [], page: 1, pageSize: 12, totalCount: 0, totalPages: 1, source: 'api',
   }, charactersVi, { ...query, search: 'Tinh Trùng Đen' })
   assert.deepEqual(searched.items.map(character => character.id), ['blacksperm-urplus'])
+  for (const term of ['Phượng Hoàng', 'Phoenix Man', '转生凤凰男']) {
+    const phoenix = reconcileCharacterPage({items: [], page: 1, pageSize: 12, totalCount: 0, totalPages: 1},
+      charactersVi, { ...query, search: term }, charactersEn)
+    assert.ok(phoenix.items.some(character => character.id === phoenixId), term)
+  }
 })
 
 test('character search matches Vietnamese, English, legacy, and accentless names in either locale', () => {
@@ -527,7 +544,13 @@ test('Vietnamese ultimate labels and explicit energy costs stay accurate', () =>
   for (const character of originalCharacters) {
     assert.equal(character.skills.filter(skill => skill.name === 'Siêu tuyệt kĩ').length, 1, character.id)
   }
-  assert.equal(skillNames.filter(name => name === 'Siêu tuyệt kĩ').length, originalCharacterIds.length + 1)
+  assert.equal(skillNames.filter(name => name === 'Siêu tuyệt kĩ').length, originalCharacterIds.length + 2)
+  const phoenix = localizedCharacters.find(character => character.id === phoenixId)
+  for (const [name, type] of [['Tuyệt kĩ','Ultimate'],['Siêu tuyệt kĩ','Super Ultimate']]) {
+    const skill = phoenix.skills.find(item => item.name === name)
+    assert.equal(skill.type, type)
+    assert.equal(getSkillEnergyCost(skill, phoenix.skills), 2)
+  }
   const newCharacter = localizedCharacters.find(character => character.id === approvedNewCharacterId)
   assert.ok(newCharacter)
   assert.equal(newCharacter.skills.filter(skill => skill.name === 'Tuyệt kĩ').length, 1)
@@ -636,7 +659,7 @@ test('Homeless Emperor UR+ preserves supplied stats, assets, and upgrade semanti
     english.skills.map(skill => skill.desc),
   )
   const detailViewSource = fs.readFileSync(path.join(root, 'src/views/DetailView.vue'), 'utf8')
-  assert.match(detailViewSource, /whitespace-pre-line[^>]*v-html="formatSkillDesc\(getSkillDescriptionForDisplay\(skill\)\)"/)
+  assert.match(detailViewSource, /whitespace-pre-line[^>]*v-html="formatSkillDesc\(getSkillDescriptionForDisplay\(skill\), skill\)"/)
   assert.match(detailViewSource, /safeUrl\(classPresentation\.icon\)/)
   assert.match(detailViewSource, /const hasPvpStats = computed/)
   assert.match(detailViewSource, /v-if="hasPvpStats"/)
@@ -983,8 +1006,8 @@ test('Vercel Analytics is initialized exactly once outside the deferred Vue tree
 
 
 test('release schedule fallback is bilingual and covers both servers', () => {
-  assert.equal(releaseSchedule.length, 32)
-  assert.equal(releaseSchedule.filter(row => row.datePrecision !== 'month').length, 32)
+  assertPhoenixSchedule(releaseSchedule)
+  assert.equal(releaseSchedule.filter(row => row.datePrecision !== 'month').length, 38)
   assert.deepEqual(releaseSchedule.filter(row => row.characterId === '100321-urplus').map(row => [row.server,row.date,row.isReturn]), [
     ['CN','2026-11-01',false], ['SEA','2027-03-15',false],
     ['CN','2027-01-15',true], ['SEA','2027-05-15',true],
@@ -1062,7 +1085,8 @@ test('Backgear catalog contains nine unique cards and one collection set', () =>
 
 test('Keepsake assets exist and reserved path characters are encoded safely', () => {
   const keepsakes = charactersVi.filter(character => character.keepsakeIcon)
-  assert.equal(keepsakes.length, 178)
+  assert.equal(keepsakes.length, 179)
+  assert.equal(keepsakes.find(row => row.id === phoenixId).keepsakeIcon, '/Keepsake/Phoenix Man (URplus)/keepsake.webp')
 
   for (const keepsake of keepsakes) {
     assertPublicAssetExists(

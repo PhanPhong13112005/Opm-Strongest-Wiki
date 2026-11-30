@@ -1,0 +1,191 @@
+{
+  "id": "100322-urplus",
+  "name": "Phoenix Man",
+  "nameCn": "转生凤凰男",
+  "imageURL": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+  "imageSrcset": "/Characters/optimized/100322-urplus-360.webp 360w, /Characters/optimized/100322-urplus-600.webp 600w, /Characters/Full_Background/Phoenix_Man_URplus.webp 1000w",
+  "imageWidth": 1000,
+  "imageHeight": 1206,
+  "avatarURL": "/Characters/optimized/100322-urplus-600.webp",
+  "tier": "UR+",
+  "type": "Esper",
+  "faction": "Monster",
+  "classLevel": "Dragon",
+  "classIcon": "/Class/Dragon.png",
+  "roles": [
+    "Enhanced Rebirth · Extreme Burn"
+  ],
+  "dacTinh": [
+    "Hyper-Sense Burn"
+  ],
+  "intro": "I couldn't take off my bird costume, and before I knew it, I had become a monster!",
+  "baseStats": {
+    "atk": 683,
+    "hp": 4095,
+    "def": 173,
+    "spd": 118
+  },
+  "releaseTrung": "01/12/2026",
+  "releaseSea": "01/04/2027",
+  "skills": [
+    {
+      "name": "Basic Attack",
+      "type": "Basic",
+      "desc": "Updating.",
+      "icon": "/Skill/Phoenix Man (URplus)/basic.webp"
+    },
+    {
+      "name": "Ultimate",
+      "type": "Ultimate",
+      "cost": 2,
+      "icon": "/Skill/Phoenix Man (URplus)/ultimate.webp",
+      "desc": "Deals [Specialized Direct DMG] equal to 12000% ATK (+10) to targets in a cross-shaped area with 5 consecutive hits.\n\nThe first hit has a 150% chance to inflict [Extreme Burn] on all enemies.\n\n[Extreme Burn]: 15000% ATK; maximum 4 triggers; base chance to break Extreme Unyielding 50%.",
+      "effectNotes": [
+        {
+          "term": "[Extreme Burn]",
+          "desc": "15000% ATK; maximum 4 triggers; base chance to break Extreme Unyielding 50%. The basic definition stacks up to 2 times. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Fewer remaining Extreme Unyielding turns increase the chance."
+        }
+      ]
+    },
+    {
+      "name": "Super Ultimate",
+      "type": "Super Ultimate",
+      "cost": 2,
+      "icon": "/Skill/Phoenix Man (URplus)/ultimate.webp",
+      "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp",
+      "desc": "Increases own [Specialized DoT Increase] by 35% and [Specialized DoT Reduction] by 30% (cannot be dispelled).\n\nDeals [Specialized Direct DMG] equal to 15000% ATK (+10) to targets in a cross-shaped area with 5 consecutive hits.\n\nThe first hit has a 150% chance to inflict [Extreme Burn] on all enemies.\n\n[Extreme Burn]: 20000% ATK; maximum 4 triggers; base chance to break Extreme Unyielding 60%.",
+      "keepsakeDetailsPending": true,
+      "effectNotes": [
+        {
+          "term": "[Extreme Burn]",
+          "desc": "20000% ATK; maximum 4 triggers; base chance to break Extreme Unyielding 60%. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Fewer remaining Extreme Unyielding turns increase the chance."
+        }
+      ]
+    },
+    {
+      "name": "Passive — 2★ gold",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Permanently increases own HP (+20).\n\nAt the start of battle, gains 80% [Specialized Non-Crit DMG Reduction].\n\nUpon entering the battlefield, reduces [Re-Battle] attempts by 2 and [Invincibility]/[Resurrection] attempts by 2 for all enemies. Removes [Extreme Unyielding Turn Reduction] from all allies.\n\nGains 2 additional stacks of [Battle Prep] for self (does not stack with UR+ Child Emperor)."
+    },
+    {
+      "name": "Passive — 5★ gold",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Permanently increases own HP (+20).\n\nAt the start of battle, gains 85% [Specialized Non-Crit DMG Reduction].\n\nUpon entering the battlefield, reduces [Re-Battle] attempts by 2 and [Invincibility]/[Resurrection] attempts by 3 for all enemies. Removes [Extreme Unyielding Turn Reduction] from all allies.\n\nGains 2 additional stacks of [Battle Prep] for self (does not stack with UR+ Child Emperor)."
+    },
+    {
+      "name": "Passive — 5★ purple",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Permanently increases own HP (+20).\n\nAt the start of battle, gains 90% [Specialized Non-Crit DMG Reduction].\n\nUpon entering the battlefield, reduces [Re-Battle] attempts by 3 and [Invincibility]/[Resurrection] attempts by 3 for all enemies. Removes [Extreme Unyielding Turn Reduction] from all allies.\n\nGains 2 additional stacks of [Battle Prep] for self (does not stack with UR+ Child Emperor)."
+    },
+    {
+      "name": "Awakening Passive — A1",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Upon entering the battlefield, grants all allies permanent immunity to [Basic Debuffs] (PvP only) and grants [Frenzy] to all allies.\n\nAfter activating [Battle Prep], inflicts [Extreme Burn] on all enemies.\n\n[Extreme Burn]: 20000% ATK; maximum 4 triggers.",
+      "effectNotes": [
+        {
+          "term": "[Extreme Burn]",
+          "desc": "20000% ATK; maximum 4 triggers. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Fewer remaining Extreme Unyielding turns increase the chance."
+        }
+      ]
+    },
+    {
+      "name": "Awakening Passive — A2",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Upon entering the battlefield, grants all allies permanent immunity to [Basic Debuffs] (PvP only) and grants [Frenzy] to all allies.\n\nAfter activating [Battle Prep], inflicts [Extreme Burn] on all enemies.\n\nUpon entering the battlefield, has a 180% chance to inflict [Extreme Burn] on all enemies and inflicts [Burning Soul] on enemies affected by [Extreme Burn].\n\nGrants additional [Battle Prep] to all allies.\n\n[Extreme Burn]: 20000% ATK; maximum 4 triggers.",
+      "effectNotes": [
+        {
+          "term": "[Extreme Burn]",
+          "desc": "20000% ATK; maximum 4 triggers. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Fewer remaining Extreme Unyielding turns increase the chance."
+        }
+      ]
+    },
+    {
+      "name": "Awakening Passive — A3",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Fills up the Energy Gauge by 150 points after taking an action.\n\nUpon entering the battlefield, grants all allies permanent immunity to [Basic Debuffs] (PvP only) and grants [Frenzy] to all allies.\n\nAfter activating [Battle Prep], inflicts [Extreme Burn] on all enemies.\n\nUpon entering the battlefield, has a 180% chance to inflict [Extreme Burn] on all enemies and inflicts [Burning Soul] on enemies affected by [Extreme Burn].\n\nGrants additional [Battle Prep] to all allies.\n\n[Extreme Burn]: 20000% ATK; maximum 4 triggers.",
+      "effectNotes": [
+        {
+          "term": "[Extreme Burn]",
+          "desc": "20000% ATK; maximum 4 triggers. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Fewer remaining Extreme Unyielding turns increase the chance."
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "term": "[Extreme Burn]",
+      "desc": "An advanced debuff. Before any character acts, damages the bearer based on Phoenix Man ATK: Ultimate 15000% ATK; Super Ultimate and Awakening 20000% ATK. Maximum 4 triggers. The basic definition stacks up to 2 times; stack limits at other levels are unverified. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Base chance to break Extreme Unyielding: Ultimate 50%, Super Ultimate 60%. Fewer remaining Extreme Unyielding turns increase the chance."
+    },
+    {
+      "term": "[Specialized DoT Increase]",
+      "desc": "An advanced enhancement effect that applies only to advanced debuffs."
+    },
+    {
+      "term": "[Specialized Non-Crit DMG Reduction]",
+      "desc": "Reduces all damage other than Specialized Critical DMG."
+    },
+    {
+      "term": "[Specialized Critical Hit]",
+      "desc": "When dealing Specialized Direct DMG, triggers a Specialized Critical Hit based on the portion of final Crit Rate exceeding 200%."
+    },
+    {
+      "term": "[Frenzy]",
+      "desc": "After returning to the battlefield by any means, gains 10%[15%] All-Round DMG Boost and 10%[15%] All-Round DMG Free, stacking up to 3 times."
+    },
+    {
+      "term": "[Burning Soul]",
+      "desc": "At the end of the round, if the bearer is under Extreme Unyielding, triggers the break effect."
+    },
+    {
+      "term": "[Battle Prep]",
+      "desc": "Only one of the resurrection-type or invincibility-type effects can coexist at a time. After any character takes an action, if the bearer has been defeated, immediately revives with 100% HP and continues fighting. This counts as triggering Re-engage, not a synonym for Resurrection."
+    },
+    {
+      "term": "[Basic Debuffs]",
+      "desc": "Basic debuffs existing before Phoenix Man UR+: examples include Blind, Disorder, Lock/Disable, Field/Specialized Field, Stun/Intimidation, Silence, Charm/Specialized Charm, area and all-round damage reduction. This list is not exhaustive."
+    },
+    {
+      "term": "[Specialized Direct DMG]",
+      "desc": "A specialized type of direct damage affected only by advanced damage modifiers."
+    },
+    {
+      "term": "[Specialized DoT Reduction]",
+      "desc": "Super Ultimate increases this stat by 30% for self, undispellable. Full definition: PENDING."
+    },
+    {
+      "term": "[Re-Battle]",
+      "desc": "Allows a defeated unit to return to battle under specified conditions."
+    },
+    {
+      "term": "[Invincibility]",
+      "desc": "Passive reduces enemy Invincibility attempts according to its star stage. Full definition: PENDING."
+    },
+    {
+      "term": "[Resurrection]",
+      "desc": "Passive reduces enemy Resurrection attempts according to its star stage. Not a synonym for Re-engage; full definition: PENDING."
+    },
+    {
+      "term": "[Extreme Unyielding Turn Reduction]",
+      "desc": "Passive removes this effect from all allies. Full definition: PENDING."
+    }
+  ],
+  "provenance": {
+    "source": "OWNER_APPROVED",
+    "assetRights": "LICENSE_UNVERIFIED",
+    "basic": "PENDING",
+    "keepsakeName": "PENDING",
+    "keepsakeStats": "PENDING",
+    "recommendations": "PENDING",
+    "frenzy15Upgrade": "PENDING",
+    "releaseCN": "OWNER_CONFIRMED",
+    "otherDates": "OWNER_PROJECTED_NOT_OFFICIAL",
+    "sourceTrait": "Hyper-Sense Burn"
+  },
+  "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp"
+}

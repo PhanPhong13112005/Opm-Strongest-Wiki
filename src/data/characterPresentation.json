@@ -193,5 +193,63 @@
       "quantity": "PENDING",
       "publicAssetRights": "LICENSE_UNVERIFIED"
     }
+  },
+  "100322-urplus": {
+    "preferLocalDetail": true,
+    "keepsakeDetailAvailable": false,
+    "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp",
+    "cardImageFit": "contain",
+    "cardBackground": "#000000",
+    "hideHeroIntro": true,
+    "effectSummaries": {
+      "vi": {
+        "[Thiêu Đốt Cực Hạn]": "Debuff cấp cao. Trước mỗi hành động, gây ST bằng 15.000%/20.000% ATK Phượng Hoàng, tối đa 4 lần kích hoạt. Cấp cơ bản cộng dồn 2 tầng. Bỏ qua né tránh chuyên biệt và giảm ST không bạo kích; xuyên Bất Khuất thường/chuyên biệt. Tỷ lệ xuyên Bất Khuất Cực Hạn: 50%/60%, tăng khi số lượt còn lại giảm.",
+        "[Gia Tăng Sát Thương DOT Chuyên Biệt]": "Buff cấp cao, chỉ tác động lên debuff cấp cao.",
+        "[Giảm Sát Thương Không Bạo Kích Chuyên Biệt]": "Giảm mọi sát thương nhận vào không phải Bạo Kích Chuyên Biệt.",
+        "[Bạo Kích Chuyên Biệt]": "Khi gây ST trực tiếp chuyên biệt, tỷ lệ bạo kích dựa trên phần tỷ lệ bạo kích cuối vượt 200%.",
+        "[Cuồng Nộ]": "Mỗi lần trở lại chiến trường, nhận 10%[15%] tăng và giảm ST toàn diện. Cộng dồn tối đa 3 tầng.",
+        "[Thiêu Đốt Linh Hồn]": "Cuối hiệp, kích hoạt xuyên phá nếu mục tiêu đang có Bất Khuất Cực Hạn.",
+        "[Sẵn Sàng Chiến Đấu]": "Chỉ tồn tại một dạng hồi sinh hoặc bất bại. Sau mỗi hành động, nếu chủ thể bị hạ, lập tức hồi 100% HP và trở lại chiến đấu (tính là Re-engage).",
+        "[Hiệu Ứng Bất Lợi Cơ Bản]": "Các debuff cơ bản có trước khi Phượng Hoàng UR+ ra mắt, gồm Mù, Hỗn Loạn, Khóa, Vô Hiệu Hóa, Trường, Choáng, Đe Dọa, Câm Lặng, Mê Hoặc, giảm ST khu vực/toàn diện và các biến thể tương ứng.",
+        "[Sát Thương Trực Tiếp Chuyên Biệt]": "Sát thương trực tiếp chỉ chịu ảnh hưởng của các hiệu chỉnh sát thương cấp cao.",
+        "[Giảm Sát Thương DOT Chuyên Biệt]": "Siêu tuyệt kĩ tăng 30% chỉ số này cho bản thân. Không thể bị giải trừ.",
+        "[Tái Chiến]": "Cho phép đơn vị bị hạ trở lại chiến đấu khi thỏa điều kiện.",
+        "[Bất Tử]": "Nội tại giảm số lần Bất Tử của đối phương theo cấp sao.",
+        "[Tái Sinh]": "Nội tại giảm số lần Tái Sinh của đối phương theo cấp sao. Tái Sinh khác Re-engage.",
+        "[Giảm Số Lượt Bất Khuất Cực Hạn]": "Nội tại giải trừ hiệu ứng này trên toàn bộ đồng minh."
+      },
+      "en": {
+        "[Extreme Burn]": "Advanced debuff. Before each action, deals 15,000%/20,000% of Phoenix Man’s ATK as damage. Triggers up to 4 times and stacks up to 2 times at the base level. Ignores Specialized Evasion and Non-Crit DMG Reduction and penetrates Unyielding and Specialized Unyielding. Base chance to break Extreme Unyielding: 50%/60%, increasing as its remaining turns decrease.",
+        "[Specialized DoT Increase]": "Advanced buff that only affects advanced debuffs.",
+        "[Specialized Non-Crit DMG Reduction]": "Reduces all incoming damage other than Specialized Critical DMG.",
+        "[Specialized Critical Hit]": "When dealing Specialized Direct DMG, the critical hit chance depends on the portion of final Crit Rate above 200%.",
+        "[Frenzy]": "Each time the unit returns to battle, it gains 10%[15%] All-Round DMG Boost and All-Round DMG Reduction. Stacks up to 3 times.",
+        "[Burning Soul]": "At the end of the round, triggers the break effect if the target has Extreme Unyielding.",
+        "[Battle Prep]": "Only one resurrection or invincibility effect can be active. After each action, if the bearer has been defeated, it immediately recovers 100% HP and returns to battle. This counts as Re-engage.",
+        "[Basic Debuffs]": "Basic debuffs that existed before Phoenix Man UR+ debuted, including Blind, Disorder, Lock, Disable, Field, Stun, Intimidation, Silence, Charm, area and all-round damage reduction, and corresponding variants.",
+        "[Specialized Direct DMG]": "Direct damage affected only by advanced damage modifiers.",
+        "[Specialized DoT Reduction]": "Super Ultimate increases this stat by 30% for the user. Cannot be dispelled.",
+        "[Re-Battle]": "Lets a defeated unit return to battle when the required conditions are met.",
+        "[Invincibility]": "Passive reduces enemy Invincibility attempts according to its star stage.",
+        "[Resurrection]": "Passive reduces enemy Resurrection attempts according to its star stage. Resurrection is distinct from Re-engage.",
+        "[Extreme Unyielding Turn Reduction]": "Passive removes this effect from all allies."
+      }
+    },
+    "effectTooltips": {
+      "vi": {
+        "[Thiêu Đốt Cực Hạn]": "Hiệu ứng bất lợi cấp cao. Trước khi bất kỳ nhân vật nào hành động, gây sát thương dựa trên ATK Phượng Hoàng lên mục tiêu mang hiệu ứng: Tuyệt kĩ 15000% ATK; Siêu tuyệt kĩ và Thức tỉnh 20000% ATK. Tối đa 4 lần kích hoạt. Định nghĩa cơ bản cộng dồn tối đa 2 tầng. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn là 50% ở Tuyệt kĩ, 60% ở Siêu tuyệt kĩ. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao.",
+        "[Giảm Sát Thương DOT Chuyên Biệt]": "Siêu tuyệt kĩ tăng 30% chỉ số này cho bản thân, không thể bị giải trừ.",
+        "[Bất Tử]": "Nội tại giảm số lần Bất Tử của đối phương theo từng cấp sao.",
+        "[Tái Sinh]": "Nội tại giảm số lần Tái Sinh của đối phương theo từng cấp sao. Không đồng nhất với Re-engage.",
+        "[Giảm Số Lượt Bất Khuất Cực Hạn]": "Nội tại giải trừ hiệu ứng này trên toàn bộ đồng minh."
+      },
+      "en": {
+        "[Extreme Burn]": "An advanced debuff. Before any character acts, damages the bearer based on Phoenix Man ATK: Ultimate 15000% ATK; Super Ultimate and Awakening 20000% ATK. Maximum 4 triggers. The basic definition stacks up to 2 times. Ignores Specialized Evasion and Non-Crit DMG Free; penetrates Unyielding and Specialized Unyielding. Base chance to break Extreme Unyielding: Ultimate 50%, Super Ultimate 60%. Fewer remaining Extreme Unyielding turns increase the chance.",
+        "[Specialized DoT Reduction]": "Super Ultimate increases this stat by 30% for self, undispellable.",
+        "[Invincibility]": "Passive reduces enemy Invincibility attempts according to its star stage.",
+        "[Resurrection]": "Passive reduces enemy Resurrection attempts according to its star stage. Not a synonym for Re-engage.",
+        "[Extreme Unyielding Turn Reduction]": "Passive removes this effect from all allies."
+      }
+    }
   }
 }

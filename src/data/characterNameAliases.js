@@ -1,4 +1,5 @@
 export default {
+    "100322-urplus": ["Phoenix Man", "转生凤凰男"],
   '100321-urplus': ['Gale Wind & Hellfire Flame'],
     "homeless-emperor-urplus":  [
                                       "Homeless Emperor"

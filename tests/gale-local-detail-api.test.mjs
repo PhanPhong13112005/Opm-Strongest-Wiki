@@ -10,6 +10,8 @@ const end = source.indexOf('watch([() => props.id, locale]', begin)
 assert(begin >= 0 && end > begin, 'Read the actual DetailView request lifecycle, not a duplicate implementation')
 const lifecycle = source.slice(begin, end)
 const galeId = '100321-urplus'
+const presentations = JSON.parse(fs.readFileSync(path.join(root, 'src/data/characterPresentation.json'), 'utf8'))
+const getCharacterPresentation = ({ id }) => presentations[id] || {}
 // Independent contract fixture; no gameplay numbers or source-derived expected values.
 const complete = () => ({
   id: galeId, tier: 'UR+', name: 'QA local Gale', imageURL: '/qa-artwork.webp', type: 'Duelist', faction: 'Monster',
@@ -17,8 +19,8 @@ const complete = () => ({
 })
 function setup(id, language, loader, api = async () => ({ id, name: 'QA server detail' })) {
   const props = { id }, locale = { value: language }, localCharacter = { value: null }, apiCharacter = { value: null }, calls = [], redirects = []
-  const factory = new Function('props', 'locale', 'localCharacter', 'apiCharacter', 'loadLocalCharacterDetail', 'getCharacterById', 'router', 'let activeDetailRequest = 0;\n' + lifecycle + '\nreturn loadCharacter')
-  const load = factory(props, locale, localCharacter, apiCharacter, loader, async (...args) => { calls.push(args); return api(...args) }, { push: route => redirects.push(route) })
+  const factory = new Function('props', 'locale', 'localCharacter', 'apiCharacter', 'loadLocalCharacterDetail', 'getCharacterById', 'getCharacterPresentation', 'router', 'let activeDetailRequest = 0;\n' + lifecycle + '\nreturn loadCharacter')
+  const load = factory(props, locale, localCharacter, apiCharacter, loader, async (...args) => { calls.push(args); return api(...args) }, getCharacterPresentation, { push: route => redirects.push(route) })
   return { load, props, locale, localCharacter, apiCharacter, calls, redirects }
 }
 for (const language of ['vi', 'en']) {

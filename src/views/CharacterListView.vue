@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import characterSummaries from '../data/characterSummaries.json'
 import CharacterCard from '../components/CharacterCard.vue'
+import { resolveCharacterClassPresentation } from '../utils/characterClassPresentation.js'
 import { safeAssetUrl } from '../utils/assetUrl'
 import { getCharacters, matchesCharacterSearch, compareLibraryFeatured } from '../services/characterApi'
 
@@ -21,6 +22,7 @@ const searchContainerRef = ref(null)
 const selectedTier = ref('')
 const selectedType = ref('')
 const selectedFaction = ref('')
+const selectedClass = ref('')
 const currentPage = ref(1)
 const itemsPerPage = 12
 const paginatedCharacters = ref([])
@@ -122,7 +124,7 @@ const filteredLocalCharacters = computed(() => {
       if (c.faction !== expectedFaction) return false
     }
     
-    return true
+    return !selectedClass.value || resolveCharacterClassPresentation(c, locale.value).classLevel === selectedClass.value
   }).sort((left, right) => {
     const featured = compareLibraryFeatured(left, right)
     if (featured) return featured
@@ -135,6 +137,11 @@ const filteredLocalCharacters = computed(() => {
     return left.name.localeCompare(right.name, locale.value)
   })
 })
+
+const classOptions = computed(() => [...new Map(localCharacters.value
+  .map(character => resolveCharacterClassPresentation(character, locale.value))
+  .filter(({ classLevel }) => classLevel)
+  .map(({ classLevel, label }) => [classLevel, label])).entries()])
 
 const transitionName = ref('fade')
 
@@ -151,6 +158,11 @@ const loadCharacters = async () => {
   const factionMap = locale.value === 'en' ? FACTION_MAP_EN : FACTION_MAP_VI
 
   applyLocalFallback()
+  // Rank filtering uses the bilingual catalog; the server has no rank query.
+  if (selectedClass.value) {
+    isSyncing.value = false
+    return
+  }
   isSyncing.value = true
 
   try {
@@ -188,7 +200,7 @@ const scheduleLoad = (delay = 0) => {
 
 applyLocalFallback()
 
-watch([locale, searchQuery, selectedTier, selectedType, selectedFaction], () => {
+watch([locale, searchQuery, selectedTier, selectedType, selectedFaction, selectedClass], () => {
   transitionName.value = 'fade'
   if (currentPage.value !== 1) currentPage.value = 1
   scheduleLoad(0)
@@ -300,7 +312,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <select
             v-model="selectedTier"
             class="bg-[#1a1c23] text-white border border-gray-700 rounded-md py-2 px-3 text-sm focus:outline-none focus:border-opm-gold transition-colors"
@@ -321,6 +333,11 @@ onBeforeUnmount(() => {
           >
             <option value="">{{ t('list.faction_all') }}</option>
             <option v-for="opt in FACTION_OPTIONS" :key="opt.value" :value="opt.value">{{ t('list.faction') }}: {{ opt.label }}</option>
+          </select>
+          <select v-model="selectedClass" data-testid="character-rank-filter"
+            :aria-label="locale === 'en' ? 'Class' : 'Cấp'" class="bg-[#1a1c23] text-white border border-gray-700 rounded-md py-2 px-3 text-sm">
+            <option value="">{{ locale === 'en' ? 'All ranks' : 'Tất cả cấp' }}</option>
+            <option v-for="[value, label] in classOptions" :key="value" :value="value">{{ label }}</option>
           </select>
         </div>
       </div>

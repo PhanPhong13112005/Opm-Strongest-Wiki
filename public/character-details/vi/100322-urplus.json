@@ -1,0 +1,191 @@
+{
+  "id": "100322-urplus",
+  "name": "Phượng Hoàng",
+  "nameCn": "转生凤凰男",
+  "imageURL": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+  "imageSrcset": "/Characters/optimized/100322-urplus-360.webp 360w, /Characters/optimized/100322-urplus-600.webp 600w, /Characters/Full_Background/Phoenix_Man_URplus.webp 1000w",
+  "imageWidth": 1000,
+  "imageHeight": 1206,
+  "avatarURL": "/Characters/optimized/100322-urplus-600.webp",
+  "tier": "UR+",
+  "type": "Tâm Linh",
+  "faction": "Quái Nhân",
+  "classLevel": "Dragon",
+  "classIcon": "/Class/Dragon.png",
+  "roles": [
+    "Tái Sinh Cường Hóa · Thiêu Đốt Cực Hạn"
+  ],
+  "dacTinh": [
+    "Hyper-Sense Burn"
+  ],
+  "intro": "Tôi không thể cởi bỏ bộ trang phục chim của mình, và trước khi kịp nhận ra, tôi đã trở thành Quái Nhân!",
+  "baseStats": {
+    "atk": 683,
+    "hp": 4095,
+    "def": 173,
+    "spd": 118
+  },
+  "releaseTrung": "01/12/2026",
+  "releaseSea": "01/04/2027",
+  "skills": [
+    {
+      "name": "Cơ bản",
+      "type": "Basic",
+      "desc": "Đang cập nhật.",
+      "icon": "/Skill/Phoenix Man (URplus)/basic.webp"
+    },
+    {
+      "name": "Tuyệt kĩ",
+      "type": "Ultimate",
+      "cost": 2,
+      "icon": "/Skill/Phoenix Man (URplus)/ultimate.webp",
+      "desc": "Gây [Sát Thương Trực Tiếp Chuyên Biệt] bằng 12000% ATK (+10) lên các mục tiêu trong phạm vi chữ thập, với tổng cộng 5 đòn đánh liên tiếp.\n\nĐòn đánh đầu tiên có 150% tỷ lệ gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch.\n\n[Thiêu Đốt Cực Hạn]: 15000% ATK; tối đa 4 lần kích hoạt; tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn 50%.",
+      "effectNotes": [
+        {
+          "term": "[Thiêu Đốt Cực Hạn]",
+          "desc": "15000% ATK; tối đa 4 lần kích hoạt; tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn 50%. Định nghĩa cơ bản cộng dồn tối đa 2 tầng. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+        }
+      ]
+    },
+    {
+      "name": "Siêu tuyệt kĩ",
+      "type": "Super Ultimate",
+      "cost": 2,
+      "icon": "/Skill/Phoenix Man (URplus)/ultimate.webp",
+      "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp",
+      "desc": "Tăng 35% [Gia Tăng Sát Thương DOT Chuyên Biệt] và 30% [Giảm Sát Thương DOT Chuyên Biệt] của bản thân (không thể bị giải trừ).\n\nGây [Sát Thương Trực Tiếp Chuyên Biệt] bằng 15000% ATK (+10) lên các mục tiêu trong phạm vi chữ thập, với tổng cộng 5 đòn đánh liên tiếp.\n\nĐòn đánh đầu tiên có 150% tỷ lệ gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch.\n\n[Thiêu Đốt Cực Hạn]: 20000% ATK; tối đa 4 lần kích hoạt; tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn 60%.",
+      "keepsakeDetailsPending": true,
+      "effectNotes": [
+        {
+          "term": "[Thiêu Đốt Cực Hạn]",
+          "desc": "20000% ATK; tối đa 4 lần kích hoạt; tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn 60%. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+        }
+      ]
+    },
+    {
+      "name": "Nội tại — 2★ vàng",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Vĩnh viễn tăng HP bản thân (+20).\n\nKhi bắt đầu trận đấu, nhận 80% [Giảm Sát Thương Không Bạo Kích Chuyên Biệt].\n\nKhi vào chiến trường, giảm 2 lần [Tái Chiến] và 2 lần [Bất Tử]/[Tái Sinh] của toàn bộ kẻ địch. Đồng thời giải trừ hiệu ứng [Giảm Số Lượt Bất Khuất Cực Hạn] trên toàn bộ đồng minh.\n\nBản thân nhận thêm 2 điểm tầng [Sẵn Sàng Chiến Đấu] (không cộng dồn với Đồng Đế UR+)."
+    },
+    {
+      "name": "Nội tại — 5★ vàng",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Vĩnh viễn tăng HP bản thân (+20).\n\nKhi bắt đầu trận đấu, nhận 85% [Giảm Sát Thương Không Bạo Kích Chuyên Biệt].\n\nKhi vào chiến trường, giảm 2 lần [Tái Chiến] và 3 lần [Bất Tử]/[Tái Sinh] của toàn bộ kẻ địch. Đồng thời giải trừ hiệu ứng [Giảm Số Lượt Bất Khuất Cực Hạn] trên toàn bộ đồng minh.\n\nBản thân nhận thêm 2 điểm tầng [Sẵn Sàng Chiến Đấu] (không cộng dồn với Đồng Đế UR+)."
+    },
+    {
+      "name": "Nội tại — 5★ tím",
+      "type": "Passive",
+      "icon": "/Skill/Phoenix Man (URplus)/passive.webp",
+      "desc": "Vĩnh viễn tăng HP bản thân (+20).\n\nKhi bắt đầu trận đấu, nhận 90% [Giảm Sát Thương Không Bạo Kích Chuyên Biệt].\n\nKhi vào chiến trường, giảm 3 lần [Tái Chiến] và 3 lần [Bất Tử]/[Tái Sinh] của toàn bộ kẻ địch. Đồng thời giải trừ hiệu ứng [Giảm Số Lượt Bất Khuất Cực Hạn] trên toàn bộ đồng minh.\n\nBản thân nhận thêm 2 điểm tầng [Sẵn Sàng Chiến Đấu] (không cộng dồn với Đồng Đế UR+)."
+    },
+    {
+      "name": "Nội tại thức tỉnh — A1",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Khi vào chiến trường, ban cho toàn bộ đồng minh khả năng miễn nhiễm vĩnh viễn với [Hiệu Ứng Bất Lợi Cơ Bản] (chỉ áp dụng trong PvP), đồng thời ban hiệu ứng [Cuồng Nộ] cho toàn bộ đồng minh.\n\nSau khi kích hoạt [Sẵn Sàng Chiến Đấu], gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch.\n\n[Thiêu Đốt Cực Hạn]: 20000% ATK; tối đa 4 lần kích hoạt.",
+      "effectNotes": [
+        {
+          "term": "[Thiêu Đốt Cực Hạn]",
+          "desc": "20000% ATK; tối đa 4 lần kích hoạt. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+        }
+      ]
+    },
+    {
+      "name": "Nội tại thức tỉnh — A2",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Khi vào chiến trường, ban cho toàn bộ đồng minh khả năng miễn nhiễm vĩnh viễn với [Hiệu Ứng Bất Lợi Cơ Bản] (chỉ áp dụng trong PvP), đồng thời ban hiệu ứng [Cuồng Nộ] cho toàn bộ đồng minh.\n\nSau khi kích hoạt [Sẵn Sàng Chiến Đấu], gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch.\n\nKhi vào chiến trường, có 180% tỷ lệ gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch, đồng thời gây [Thiêu Đốt Linh Hồn] lên những kẻ địch đang chịu ảnh hưởng của [Thiêu Đốt Cực Hạn].\n\nCấp thêm [Sẵn Sàng Chiến Đấu] cho toàn bộ đồng minh.\n\n[Thiêu Đốt Cực Hạn]: 20000% ATK; tối đa 4 lần kích hoạt.",
+      "effectNotes": [
+        {
+          "term": "[Thiêu Đốt Cực Hạn]",
+          "desc": "20000% ATK; tối đa 4 lần kích hoạt. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+        }
+      ]
+    },
+    {
+      "name": "Nội tại thức tỉnh — A3",
+      "type": "Awakening",
+      "icon": "/Skill/Phoenix Man (URplus)/awaken1.webp",
+      "desc": "Sau khi hành động, nạp 150 điểm vào Thanh Năng Lượng.\n\nKhi vào chiến trường, ban cho toàn bộ đồng minh khả năng miễn nhiễm vĩnh viễn với [Hiệu Ứng Bất Lợi Cơ Bản] (chỉ áp dụng trong PvP), đồng thời ban hiệu ứng [Cuồng Nộ] cho toàn bộ đồng minh.\n\nSau khi kích hoạt [Sẵn Sàng Chiến Đấu], gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch.\n\nKhi vào chiến trường, có 180% tỷ lệ gây [Thiêu Đốt Cực Hạn] lên toàn bộ kẻ địch, đồng thời gây [Thiêu Đốt Linh Hồn] lên những kẻ địch đang chịu ảnh hưởng của [Thiêu Đốt Cực Hạn].\n\nCấp thêm [Sẵn Sàng Chiến Đấu] cho toàn bộ đồng minh.\n\n[Thiêu Đốt Cực Hạn]: 20000% ATK; tối đa 4 lần kích hoạt.",
+      "effectNotes": [
+        {
+          "term": "[Thiêu Đốt Cực Hạn]",
+          "desc": "20000% ATK; tối đa 4 lần kích hoạt. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "term": "[Thiêu Đốt Cực Hạn]",
+      "desc": "Hiệu ứng bất lợi cấp cao. Trước khi bất kỳ nhân vật nào hành động, gây sát thương dựa trên ATK Phượng Hoàng lên mục tiêu mang hiệu ứng: Tuyệt kĩ 15000% ATK; Siêu tuyệt kĩ và Thức tỉnh 20000% ATK. Tối đa 4 lần kích hoạt. Định nghĩa cơ bản cộng dồn tối đa 2 tầng; giới hạn tầng ở cấp khác chưa xác minh. Bỏ qua Khả Năng Né Tránh Chuyên Biệt và Giảm Sát Thương Không Bạo Kích; xuyên Bất Khuất và Bất Khuất Chuyên Biệt. Tỷ lệ cơ bản xuyên Bất Khuất Cực Hạn là 50% ở Tuyệt kĩ, 60% ở Siêu tuyệt kĩ. Mục tiêu còn càng ít lượt Bất Khuất Cực Hạn thì tỷ lệ xuyên phá càng cao."
+    },
+    {
+      "term": "[Gia Tăng Sát Thương DOT Chuyên Biệt]",
+      "desc": "Hiệu ứng tăng cường cấp cao, chỉ tác động lên các hiệu ứng bất lợi cấp cao."
+    },
+    {
+      "term": "[Giảm Sát Thương Không Bạo Kích Chuyên Biệt]",
+      "desc": "Giảm tất cả các loại sát thương không phải Sát Thương Bạo Kích Chuyên Biệt."
+    },
+    {
+      "term": "[Bạo Kích Chuyên Biệt]",
+      "desc": "Khi gây Sát Thương Trực Tiếp Chuyên Biệt, kích hoạt chí mạng chuyên biệt dựa trên phần tỷ lệ chí mạng cuối cùng vượt quá 200%."
+    },
+    {
+      "term": "[Cuồng Nộ]",
+      "desc": "Sau mỗi lần quay trở lại chiến trường bằng bất kỳ phương thức nào, nhận 10%[15%] Tăng Sát Thương Toàn Diện và 10%[15%] Giảm Sát Thương Toàn Diện, cộng dồn tối đa 3 lần."
+    },
+    {
+      "term": "[Thiêu Đốt Linh Hồn]",
+      "desc": "Khi kết thúc hiệp, nếu mục tiêu mang hiệu ứng đang ở trạng thái Bất Khuất Cực Hạn thì kích hoạt hiệu ứng xuyên phá."
+    },
+    {
+      "term": "[Sẵn Sàng Chiến Đấu]",
+      "desc": "Chỉ một trong hai dạng hiệu ứng hồi sinh hoặc bất bại được tồn tại tại cùng một thời điểm. Sau khi bất kỳ nhân vật nào hành động, nếu chủ thể đã bị hạ gục thì lập tức hồi sinh, hồi phục 100% HP và tiếp tục chiến đấu. Được tính là kích hoạt Re-engage; không đồng nhất với Resurrection."
+    },
+    {
+      "term": "[Hiệu Ứng Bất Lợi Cơ Bản]",
+      "desc": "Các hiệu ứng bất lợi cơ bản tồn tại trước Phượng Hoàng UR+. Ví dụ nguồn: Mù, Rối Loạn, Khóa/Vô Hiệu, Lĩnh Vực/Lĩnh Vực Chuyên Biệt, Choáng/Uy Hiếp, Câm Lặng, Mê Hoặc/Mê Hoặc Chuyên Biệt, giảm sát thương khu vực và toàn diện. Danh sách không đầy đủ."
+    },
+    {
+      "term": "[Sát Thương Trực Tiếp Chuyên Biệt]",
+      "desc": "Một loại sát thương trực tiếp đặc biệt chỉ bị ảnh hưởng bởi các công cụ sửa đổi sát thương nâng cao."
+    },
+    {
+      "term": "[Giảm Sát Thương DOT Chuyên Biệt]",
+      "desc": "Siêu tuyệt kĩ tăng 30% chỉ số này cho bản thân, không thể bị giải trừ. Định nghĩa đầy đủ: PENDING."
+    },
+    {
+      "term": "[Tái Chiến]",
+      "desc": "Cho phép đơn vị bị đánh bại quay trở lại trận chiến trong các điều kiện được chỉ định."
+    },
+    {
+      "term": "[Bất Tử]",
+      "desc": "Nội tại giảm số lần Bất Tử của đối phương theo từng cấp sao. Định nghĩa đầy đủ: PENDING."
+    },
+    {
+      "term": "[Tái Sinh]",
+      "desc": "Nội tại giảm số lần Tái Sinh của đối phương theo từng cấp sao. Không đồng nhất với Re-engage; định nghĩa đầy đủ: PENDING."
+    },
+    {
+      "term": "[Giảm Số Lượt Bất Khuất Cực Hạn]",
+      "desc": "Nội tại giải trừ hiệu ứng này trên toàn bộ đồng minh. Định nghĩa đầy đủ: PENDING."
+    }
+  ],
+  "provenance": {
+    "source": "OWNER_APPROVED",
+    "assetRights": "LICENSE_UNVERIFIED",
+    "basic": "PENDING",
+    "keepsakeName": "PENDING",
+    "keepsakeStats": "PENDING",
+    "recommendations": "PENDING",
+    "frenzy15Upgrade": "PENDING",
+    "releaseCN": "OWNER_CONFIRMED",
+    "otherDates": "OWNER_PROJECTED_NOT_OFFICIAL",
+    "sourceTrait": "Hyper-Sense Burn"
+  },
+  "keepsakeIcon": "/Keepsake/Phoenix Man (URplus)/keepsake.webp"
+}

@@ -1,4 +1,5 @@
 import { safeAssetUrl } from './assetUrl.js'
+import { scheduleReviewLeadIn } from './homeScheduleMonth.js'
 
 // Shared by the pre-JavaScript hint and the rendered hero. Do not preload raw
 // multi-megabyte artwork when a verified responsive image is not available.
@@ -7,6 +8,12 @@ const responsiveImages = new Map([
   ['/Characters/Full_Background/ZombIeMan_URplus.png', { slug: 'zombieman-urplus', width: 2400, height: 1584 }],
   ['/Characters/Full_Background/Bang&Bomb_Urplus.png', { slug: 'bang-bomb-urplus', width: 2400, height: 1023 }],
   ['/Characters/Full_Background/Atomic Samurai_URplus.png', { slug: 'atomic-samurai-urplus', width: 2400, height: 1023 }],
+])
+
+const reviewedResponsiveImages = new Map([
+  ['/Characters/Full_Background/Child_URplus.png', { prefix: '100320-urplus', widths: [360, 600], width: 1298, height: 1212 }],
+  ['/Characters/optimized/100321-urplus-artwork-1200.webp', { prefix: '100321-urplus-artwork', widths: [600], width: 1200, height: 607 }],
+  ['/Characters/Full_Background/Phoenix_Man_URplus.webp', { prefix: '100322-urplus', widths: [360, 600], width: 1000, height: 1206 }],
 ])
 
 export const featuredImageSizes = {
@@ -31,20 +38,15 @@ export const entryStylesheetPreloads = html => {
 }
 
 export const getResponsiveHomeImage = (filename, widths = [320, 640, 960, 1600, 2400]) => {
-  if (filename === '/Characters/Full_Background/Child_URplus.png') {
+  const reviewed = reviewedResponsiveImages.get(filename)
+  if (reviewed) {
+    const { prefix, widths: candidates, width, height } = reviewed
+    const asset = size => safeAssetUrl(`/Characters/optimized/${prefix}-${size}.webp`)
     return {
-      src: safeAssetUrl('/Characters/optimized/100320-urplus-600.webp'),
-      srcset: [360, 600].map(width => `${safeAssetUrl(`/Characters/optimized/100320-urplus-${width}.webp`)} ${width}w`).join(', '),
-      width: 1298,
-      height: 1212,
-    }
-  }
-  if (filename === '/Characters/optimized/100321-urplus-artwork-1200.webp') {
-    // Use the approved181842-byte asset on Home, preserving the500KB preload limit.
-    return {
-      src: safeAssetUrl('/Characters/optimized/100321-urplus-artwork-600.webp'),
-      srcset: `${safeAssetUrl('/Characters/optimized/100321-urplus-artwork-600.webp')} 600w`,
-      width: 1200, height: 607,
+      src: asset(candidates.at(-1)),
+      srcset: candidates.map(size => `${asset(size)} ${size}w`).join(', '),
+      width,
+      height,
     }
   }
   const image = responsiveImages.get(filename)
@@ -84,8 +86,11 @@ export const homeHeroPreloadScript = rows => `(() => {
   if (location.pathname !== '/') return;
   const manifest = ${JSON.stringify(homeHeroPreloadManifest(rows)).replace(/</g, '\\u003c')};
   const requested = new URLSearchParams(location.search).get('month');
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit' }).formatToParts(new Date());
-  const month = /^[1-9]\\d{3}-(0[1-9]|1[0-2])$/.test(requested || '') ? requested : parts.find(p => p.type === 'year').value + '-' + parts.find(p => p.type === 'month').value;
+  const now = new Date();
+  const reviewLeadIn = ${JSON.stringify(scheduleReviewLeadIn)};
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit' }).formatToParts(now);
+  const defaultMonth = now >= reviewLeadIn.startsAt && now < reviewLeadIn.endsAt ? reviewLeadIn.month : parts.find(p => p.type === 'year').value + '-' + parts.find(p => p.type === 'month').value;
+  const month = /^[1-9]\\d{3}-(0[1-9]|1[0-2])$/.test(requested || '') ? requested : defaultMonth;
   const hero = manifest[month];
   if (!hero) return;
   const image = new Image();

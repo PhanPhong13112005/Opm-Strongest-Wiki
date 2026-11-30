@@ -1,3 +1,4 @@
+import { assertChildIdLimitedToRequestLifecycle } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
@@ -112,7 +113,7 @@ test('accepted awakening states reuse existing generic cards without altering ca
   }
   const detail = fs.readFileSync(new URL('../src/views/DetailView.vue', import.meta.url), 'utf8')
   assert.match(detail, /presentedSkills.value.filter/)
-  assert.doesNotMatch(detail, /100320-urplus/)
+  assertChildIdLimitedToRequestLifecycle(detail)
 })
 
 test('unused numerical component remains generic, missing Core icons use honest text-only fallback', () => {

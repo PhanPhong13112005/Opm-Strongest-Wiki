@@ -1,3 +1,4 @@
+import { assertPhoenixCatalog } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -8,7 +9,7 @@ const catalog = JSON.parse(fs.readFileSync(path.join(root, 'src/data/characters_
 const byId = new Map(catalog.map(character => [character.id, character]))
 
 test('English skill import preserves the complete character catalog and valid Unicode', () => {
-  assert.equal(catalog.length, 180)
+  assertPhoenixCatalog(catalog, 'en')
   assert.equal(byId.size, catalog.length)
 
   for (const character of catalog) {

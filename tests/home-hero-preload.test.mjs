@@ -60,13 +60,20 @@ test('October and November use verified initial/return spotlights without invent
   assert.match(manifest['2026-10'].srcset, /360\.webp\?v=[^ ]+ 360w, .*600\.webp\?v=[^ ]+ 600w/)
   assert.equal(manifest['2026-11'].characterId, '100321-urplus')
   assert.equal(manifest['2026-11'].src, getResponsiveHomeImage('/Characters/optimized/100321-urplus-artwork-1200.webp').src)
-  assert.equal(manifest['2027-02'].server, 'SEA')
-  assert.equal(manifest['2027-02'].sizes, featuredImageSizes.SEA)
+  const february = manifest['2027-02']
+  assert.equal(february.characterId, '100322-urplus')
+  assert.equal(february.server, 'CN')
+  assert.equal(february.sizes, featuredImageSizes.CN)
+  const phoenix = getResponsiveHomeImage('/Characters/Full_Background/Phoenix_Man_URplus.webp')
+  assert.equal(february.src, phoenix.src)
+  assert.equal(february.srcset, phoenix.srcset)
+  assert.match(february.src, /100322-urplus-600\.webp/)
+  assert.equal(manifest['2026-12'].characterId, '100322-urplus')
   assert.equal(manifest['2030-01'], undefined)
 })
 
 test('head script starts only the selected boot Image with matching responsive attributes', () => {
-  for (const month of ['2026-09', '2026-10', '2026-11', '2027-02']) {
+  for (const month of ['2026-09', '2026-10', '2026-11', '2026-12', '2027-02']) {
     const [hint, ...extra] = runHint(`/?month=${month}`)
     assert.equal(extra.length, 0)
     assert.equal(hint.loading, 'eager')
@@ -84,6 +91,9 @@ test('head script starts only the selected boot Image with matching responsive a
 test('hint defaults to Vietnam calendar month at midnight and respects explicit URL choice', () => {
   assert.equal(runHint('/', '2026-09-30T17:00:00Z')[0].attrs['data-home-hero-preload'], '2026-10')
   assert.equal(runHint('/', '2026-10-31T17:00:00Z')[0].attrs['data-home-hero-preload'], '2026-11')
+  assert.equal(runHint('/', '2026-11-29T16:59:59Z')[0].attrs['data-home-hero-preload'], '2026-11')
+  assert.equal(runHint('/', '2026-11-29T17:00:00Z')[0].attrs['data-home-hero-preload'], '2026-12')
+  assert.equal(runHint('/?month=2027-02', '2026-11-29T17:00:00Z')[0].attrs['data-home-hero-preload'], '2027-02')
   assert.equal(runHint('/?month=2026-09', '2026-12-31T17:00:00Z')[0].attrs['data-home-hero-preload'], '2026-09')
   assert.equal(runHint('/?month=invalid')[0].attrs['data-home-hero-preload'], '2026-10')
   assert.equal(runHint('/?month=2026-99')[0].attrs['data-home-hero-preload'], '2026-10')

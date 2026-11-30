@@ -1,3 +1,4 @@
+import { assertHomeScheduleSelection } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -54,7 +55,7 @@ test('home boot shell is neutral while Home resolves the current Vietnam month o
   assert.match(indexHtml, /timeZone: 'Asia\/Ho_Chi_Minh'/)
   assert.doesNotMatch(indexHtml, /Vua Không Nhà UR\+ ra mắt máy chủ CN/)
   const homeView = fs.readFileSync(path.join(root, 'src/views/HomeView.vue'), 'utf8')
-  assert.match(homeView, /initialScheduleMonth\(route.query.month\)/)
+  assertHomeScheduleSelection(homeView)
   assert.doesNotMatch(homeView, /new Date\(2026, 8\)/)
   assert.doesNotMatch(homeView, /id: 'unknown'/)
 })

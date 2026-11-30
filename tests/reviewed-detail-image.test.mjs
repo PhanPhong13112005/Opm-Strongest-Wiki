@@ -15,7 +15,16 @@ test('reviewed wide detail artwork keeps exact dimensions, responsive sources an
   const portrait = await metadata(gale.avatarURL)
   assert.equal(portrait.width, 600)
   assert.notEqual(portrait.height, image.imageHeight)
-  for (const c of rows.filter(c => c.id !== gale.id)) assert.equal(await getReviewedDetailImage(c, metadata), null, c.id)
+  const phoenix = rows.find(c => c.id === '100322-urplus')
+  const phoenixArt = await getReviewedDetailImage(phoenix, metadata)
+  assert.deepEqual(phoenixArt, {
+    imageURL: '/Characters/Full_Background/Phoenix_Man_URplus.webp',
+    imageSrcset: '/Characters/optimized/100322-urplus-360.webp 360w, /Characters/optimized/100322-urplus-600.webp 600w, /Characters/Full_Background/Phoenix_Man_URplus.webp 1000w',
+    imageWidth: 1000, imageHeight: 1206,
+  })
+  assert.equal(phoenix.avatarURL, '/Characters/optimized/100322-urplus-600.webp')
+  assert.equal((await metadata(phoenix.avatarURL)).width, 600)
+  for (const c of rows.filter(c => c.id !== gale.id && c.id !== phoenix.id)) assert.equal(await getReviewedDetailImage(c, metadata), null, c.id)
 })
 test('reviewed artwork rejects incomplete, missing, wrong-size, wrong-aspect or unsafe responsive files', async () => {
   for (const changed of [{imageWidth:1199}, {imageHeight:100}, {imageSrcset:''}, {imageSrcset:'/Characters/optimized/../outside.webp 600w, /Characters/optimized/100321-urplus-artwork-1200.webp 1200w'}]) {

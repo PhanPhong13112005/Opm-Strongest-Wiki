@@ -12,6 +12,13 @@ export const currentScheduleMonth = (now = new Date()) => {
   return `${parts.find(part => part.type === 'year').value}-${parts.find(part => part.type === 'month').value}`
 }
 
+// The approved review date leads into December, then follows the ordinary calendar.
+export const scheduleReviewLeadIn = {
+  startsAt: Date.parse('2026-11-30T00:00:00+07:00'),
+  endsAt: Date.parse('2026-12-01T00:00:00+07:00'),
+  month: '2026-12',
+}
+
 export const initialScheduleMonth = (queryMonth, now = new Date()) => (
   parseScheduleMonth(queryMonth) ? queryMonth : currentScheduleMonth(now)
 )

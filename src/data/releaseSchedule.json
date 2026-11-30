@@ -326,5 +326,79 @@
     "historyField": "seaReturn",
     "historyDate": "15/10/2026",
     "historyBasis": "Existing Detail return convention: 15th, two months after release"
+  },
+  {
+    "server": "CN",
+    "date": "2026-12-01",
+    "characterId": "100322-urplus",
+    "bannerImage": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+    "isReturn": false,
+    "sortOrder": 1,
+    "source": "owner",
+    "verificationStatus": "owner-confirmed",
+    "status": "planned"
+  },
+  {
+    "server": "CN",
+    "date": "2027-02-01",
+    "characterId": "100322-urplus",
+    "bannerImage": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+    "isReturn": true,
+    "sortOrder": 1,
+    "source": "owner",
+    "verificationStatus": "owner-projected",
+    "status": "planned"
+  },
+  {
+    "server": "SEA",
+    "date": "2027-04-01",
+    "characterId": "100322-urplus",
+    "bannerImage": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+    "isReturn": false,
+    "sortOrder": 1,
+    "source": "owner",
+    "verificationStatus": "owner-projected",
+    "status": "planned"
+  },
+  {
+    "server": "SEA",
+    "date": "2027-06-01",
+    "characterId": "100322-urplus",
+    "bannerImage": "/Characters/Full_Background/Phoenix_Man_URplus.webp",
+    "isReturn": true,
+    "sortOrder": 1,
+    "source": "owner",
+    "verificationStatus": "owner-projected",
+    "status": "planned"
+  },
+  {
+    "server": "SEA",
+    "date": "2026-12-01",
+    "characterId": "blacksperm-urplus",
+    "bannerImage": "/Characters/Full_Background/Black_Sperm_Ur_plus.png",
+    "isReturn": false,
+    "sortOrder": 1,
+    "source": "character-history",
+    "verificationStatus": "community-month-local-date",
+    "status": "planned",
+    "historyField": "seaRelease",
+    "historyDate": "01/12/2026",
+    "historyBasis": "Existing explicit SEA release in VI/EN catalog and Detail",
+    "sourceUrl": "https://onepunchmanthestrongesttips.com/sea-timeline/"
+  },
+  {
+    "server": "SEA",
+    "date": "2026-12-15",
+    "characterId": "100316-urplus",
+    "bannerImage": "/Characters/Full_Background/Rover_URplus.png",
+    "isReturn": true,
+    "sortOrder": 2,
+    "source": "character-history",
+    "verificationStatus": "community-month-local-date",
+    "status": "planned",
+    "historyField": "seaReturn",
+    "historyDate": "15/12/2026",
+    "historyBasis": "October SEA debut and existing Detail return convention: 15th, two months after release",
+    "sourceUrl": "https://onepunchmanthestrongesttips.com/sea-timeline/"
   }
 ]

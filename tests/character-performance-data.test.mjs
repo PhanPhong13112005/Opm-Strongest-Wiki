@@ -62,7 +62,7 @@ test('character list uses compact summaries and optimized card assets', () => {
   const card = fs.readFileSync(path.join(root, 'src/components/CharacterCard.vue'), 'utf8')
 
   assert.match(listView, /characterSummaries\.json/)
-  assert.match(listView, /applyLocalFallback\(\)\s*\n\s*isSyncing\.value = true\s*\n\s*\n\s*try \{\s*\n\s*const result = await getCharacters/)
+  assert.match(listView, /applyLocalFallback\(\)\s*(?:\/\/[^\n]*\n\s*)?if \(selectedClass\.value\) \{\s*isSyncing\.value = false\s*return\s*\}\s*isSyncing\.value = true\s*try \{\s*const result = await getCharacters/)
   assert.match(listView, /data-testid="character-count"/)
   assert.match(listView, /data-testid="character-sync-status"/)
   assert.match(listView, /if \(requestId !== activeRequest\) return/)

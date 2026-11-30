@@ -41,7 +41,13 @@ const localEvents = computed(() => {
     .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
 })
 
-const sortedEvents = computed(() => apiEvents.value || localEvents.value)
+const sortedEvents = computed(() => {
+  if (!apiEvents.value) return localEvents.value
+  const serverIds = new Set(apiEvents.value.map(event => event.id))
+  const milestones = localEvents.value.filter(event =>
+    event.datePrecision === 'milestone-only' && !serverIds.has(event.id))
+  return [...apiEvents.value, ...milestones].sort((a, b) => a.startDate.localeCompare(b.startDate))
+})
 
 const loadEvents = async () => {
   const requestId = ++activeRequest

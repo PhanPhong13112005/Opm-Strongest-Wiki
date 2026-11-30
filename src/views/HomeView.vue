@@ -8,7 +8,7 @@ import homeCharacterSummaries from '../data/homeCharacterSummaries.json'
 import { loadLocalCharacterDetail } from '../data/loadCharacterDetail'
 import { safeAssetUrl } from '../utils/assetUrl'
 import { getResponsiveHomeImage } from '../utils/homeHeroImage.js'
-import { initialScheduleMonth, scheduleMonthDate, shiftScheduleMonth } from '../utils/homeScheduleMonth'
+import { initialScheduleMonth, parseScheduleMonth, scheduleMonthDate, scheduleReviewLeadIn, shiftScheduleMonth } from '../utils/homeScheduleMonth'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -59,9 +59,14 @@ const getCharacterImageSet = (filename) => {
 const getChar = (id) => charactersData.value.find(c => c.id === id) || {}
 
 // A valid URL month is an explicit choice; no selection is persisted in storage.
-const currentDate = ref(scheduleMonthDate(initialScheduleMonth(route.query.month)))
+// Lead into the December review on November 30, then follow the live calendar again.
+const resolveScheduleMonth = (queryMonth, now = new Date()) => {
+  const reviewLeadIn = now >= scheduleReviewLeadIn.startsAt && now < scheduleReviewLeadIn.endsAt
+  return reviewLeadIn && !parseScheduleMonth(queryMonth) ? scheduleReviewLeadIn.month : initialScheduleMonth(queryMonth, now)
+}
+const currentDate = ref(scheduleMonthDate(resolveScheduleMonth(route.query.month)))
 watch(() => route.query.month, month => {
-  currentDate.value = scheduleMonthDate(initialScheduleMonth(month))
+  currentDate.value = scheduleMonthDate(resolveScheduleMonth(month))
 })
 
 const currentMonthStr = computed(() => {

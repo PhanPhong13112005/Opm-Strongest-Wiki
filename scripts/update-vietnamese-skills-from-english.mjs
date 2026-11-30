@@ -119,11 +119,16 @@ function readHeadEnglishCatalog() {
   }
 }
 
-function parseGlossary(markdown) {
+function parseGlossary(markdown, translations) {
   const map = new Map(FALLBACK_GLOSSARY)
   for (const line of markdown.split(/\r?\n/)) {
     const match = line.match(/^\|\s*\d+\s*\|\s*\[x\]\s*\|\s*`([^`]+)`\s*\|\s*`([^`]+)`\s*\|/i)
     if (match) map.set(match[1].trim().toLocaleLowerCase('en'), match[2].trim())
+  }
+  for (const [term, translation] of Object.entries(translations)) {
+    const key = term.toLocaleLowerCase('en')
+    if (map.has(key)) throw new Error('Duplicate effect glossary entry: ' + term)
+    map.set(key, translation)
   }
   return map
 }
@@ -423,13 +428,18 @@ const ROLE_TRANSLATIONS = new Map([
 ])
 
 async function main() {
-  const [viCatalog, enCatalog, glossaryMarkdown] = await Promise.all([
+  const [viCatalog, enCatalog, glossaryMarkdown, supplementalTranslations] = await Promise.all([
     readJson(VI_FILE),
     readJson(EN_FILE),
-    fs.readFile(GLOSSARY_FILE, 'utf8')
+    fs.readFile(GLOSSARY_FILE, 'utf8'),
+    readJson(path.join(ROOT, 'src/data/characterEffectTranslations.json'))
   ])
   const headCatalog = readHeadEnglishCatalog()
-  const glossary = parseGlossary(glossaryMarkdown)
+  const glossary = parseGlossary(glossaryMarkdown, supplementalTranslations.global)
+  const glossaryFor = id => {
+    const scoped = supplementalTranslations.byCharacter[id]
+    return scoped ? new Map([...glossary, ...Object.entries(scoped).map(([term, translation]) => [term.toLocaleLowerCase('en'), translation])]) : glossary
+  }
   const viById = new Map(viCatalog.map(character => [character.id, character]))
   const headById = new Map(headCatalog.map(character => [character.id, character]))
   const characterNames = new Map(enCatalog.map(character => [character.name, viById.get(character.id)?.name || character.name]))
@@ -442,6 +452,7 @@ async function main() {
   const jobs = []
   for (const enCharacter of enCatalog) {
     const viCharacter = viById.get(enCharacter.id)
+    const characterGlossary = glossaryFor(enCharacter.id)
     if (!viCharacter) throw new Error(`Missing Vietnamese character: ${enCharacter.id}`)
 
     if (enCharacter.roles && enCharacter.roles.length > 0) {
@@ -459,7 +470,7 @@ async function main() {
       const oldEffects = headById.get(enCharacter.id)?.effects || []
       viCharacter.effects = enCharacter.effects.map((eff, effIdx) => {
         const termRaw = eff.term.replace(/^\[|\]$/g, '').trim()
-        const translatedTerm = glossary.get(termRaw.toLocaleLowerCase('en')) || termRaw
+        const translatedTerm = characterGlossary.get(termRaw.toLocaleLowerCase('en')) || termRaw
         const oldDesc = String(oldEffects[effIdx]?.desc || '').trim()
         return {
           term: `[${translatedTerm}]`,
@@ -476,7 +487,7 @@ async function main() {
         if (desc && (TRANSLATE_ALL || desc !== oldDesc)) {
           jobs.push({ type: 'effect', enCharacter, viCharacter, effIdx, desc })
         } else if (desc) {
-          const { protectedText, replacements } = protectText(desc, glossary, characterNames)
+          const { protectedText, replacements } = protectText(desc, characterGlossary, characterNames)
           eff.desc = restoreText(protectedText, replacements)
         }
       })
@@ -505,14 +516,14 @@ async function main() {
       const job = jobs.shift()
       if (job.type === 'effect') {
         const cacheKey = `effect::${job.enCharacter.id}::${job.effIdx}::${job.desc}`
-        const { protectedText, replacements } = protectText(job.desc, glossary, characterNames)
+        const { protectedText, replacements } = protectText(job.desc, glossaryFor(job.enCharacter.id), characterNames)
         const translated = cache[cacheKey] || await translate(protectedText)
         cache[cacheKey] = translated
         job.viCharacter.effects[job.effIdx].desc = restoreText(translated, replacements)
       } else {
         const key = skillKey(job.enCharacter.id, job.skill, job.index)
         const cacheKey = `${key}::${job.desc}`
-        const { protectedText, replacements } = protectText(job.desc, glossary, characterNames)
+        const { protectedText, replacements } = protectText(job.desc, glossaryFor(job.enCharacter.id), characterNames)
         const translated = cache[cacheKey] || await translate(protectedText)
         cache[cacheKey] = translated
         job.viCharacter.skills[job.index].desc = restoreText(translated, replacements)

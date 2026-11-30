@@ -1,6 +1,86 @@
 {
   "version": 1,
   "images": {
+    "/Characters/Full_Background/Black_Sperm_Ur_plus.png": {
+      "width": 520,
+      "height": 480
+    },
+    "/Characters/Full_Background/Child_URplus.png": {
+      "width": 1298,
+      "height": 1212
+    },
+    "/Characters/Full_Background/Phoenix_Man_URplus.webp": {
+      "width": 1000,
+      "height": 1206
+    },
+    "/Characters/Full_Background/Rover_URplus.png": {
+      "width": 2544,
+      "height": 1084
+    },
+    "/Event/Double_benefit.png": {
+      "width": 1135,
+      "height": 553
+    },
+    "/Event/House_of_Wishes.png": {
+      "width": 1127,
+      "height": 538
+    },
+    "/Event/Recruitment/Limited Recruitment URplus Atomic Samurai.png": {
+      "width": 1151,
+      "height": 588
+    },
+    "/Event/Recruitment/Limited Recruitment URplus Tornado.png": {
+      "width": 1264,
+      "height": 470
+    },
+    "/Event/Selection_Giftbox.png": {
+      "width": 1130,
+      "height": 549
+    },
+    "/Event/Special Elite Recruitment/Special Elite Recruitment (Gale Wind).png": {
+      "width": 1148,
+      "height": 572
+    },
+    "/Event/Star Wish Rush 2/Calm, Cruel, Defense, Assist.png": {
+      "width": 1136,
+      "height": 632
+    },
+    "/Event/Star Wish Rush 2/detail_1.png": {
+      "width": 1115,
+      "height": 602
+    },
+    "/Event/Star Wish Rush 2/detail_2.png": {
+      "width": 1115,
+      "height": 621
+    },
+    "/Event/Star Wish Rush 2/detail_3.png": {
+      "width": 1136,
+      "height": 640
+    },
+    "/Event/Star Wish Rush 2/detail_4.png": {
+      "width": 1143,
+      "height": 633
+    },
+    "/Event/Star Wish Rush 2/detail_5.png": {
+      "width": 1146,
+      "height": 640
+    },
+    "/Event/Star Wish Rush 2/detail_6.png": {
+      "width": 1142,
+      "height": 635
+    },
+    "/Event/Star Wish Rush 2/detail_7.png": {
+      "width": 1145,
+      "height": 639
+    },
+    "/Event/Surprise_Box.png": {
+      "width": 1125,
+      "height": 566
+    },
+    "/Event/keepsake/keepsake URplus Atomic Samurai.png": {
+      "width": 1133,
+      "height": 576
+    },
     "/Event_other/Bingo/Detail.png": {
       "width": 4496,
       "height": 2452
@@ -232,70 +312,6 @@
     "/Event_other/Whac-A_Mole/Main.png": {
       "width": 1114,
       "height": 609
-    },
-    "/Event/Double_benefit.png": {
-      "width": 1135,
-      "height": 553
-    },
-    "/Event/House_of_Wishes.png": {
-      "width": 1127,
-      "height": 538
-    },
-    "/Event/keepsake/keepsake URplus Atomic Samurai.png": {
-      "width": 1133,
-      "height": 576
-    },
-    "/Event/Recruitment/Limited Recruitment URplus Atomic Samurai.png": {
-      "width": 1151,
-      "height": 588
-    },
-    "/Event/Recruitment/Limited Recruitment URplus Tornado.png": {
-      "width": 1264,
-      "height": 470
-    },
-    "/Event/Selection_Giftbox.png": {
-      "width": 1130,
-      "height": 549
-    },
-    "/Event/Special Elite Recruitment/Special Elite Recruitment (Gale Wind).png": {
-      "width": 1148,
-      "height": 572
-    },
-    "/Event/Star Wish Rush 2/Calm, Cruel, Defense, Assist.png": {
-      "width": 1136,
-      "height": 632
-    },
-    "/Event/Star Wish Rush 2/detail_1.png": {
-      "width": 1115,
-      "height": 602
-    },
-    "/Event/Star Wish Rush 2/detail_2.png": {
-      "width": 1115,
-      "height": 621
-    },
-    "/Event/Star Wish Rush 2/detail_3.png": {
-      "width": 1136,
-      "height": 640
-    },
-    "/Event/Star Wish Rush 2/detail_4.png": {
-      "width": 1143,
-      "height": 633
-    },
-    "/Event/Star Wish Rush 2/detail_5.png": {
-      "width": 1146,
-      "height": 640
-    },
-    "/Event/Star Wish Rush 2/detail_6.png": {
-      "width": 1142,
-      "height": 635
-    },
-    "/Event/Star Wish Rush 2/detail_7.png": {
-      "width": 1145,
-      "height": 639
-    },
-    "/Event/Surprise_Box.png": {
-      "width": 1125,
-      "height": 566
     }
   }
 }
