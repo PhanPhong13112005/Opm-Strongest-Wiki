@@ -42,26 +42,21 @@ test('registration collects Gmail and submits it with the account profile', asyn
 })
 
 test('auth tabs use visible leave and enter transitions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/login')
-  await page.evaluate(() => {
-    window.__authTransitionClasses = []
-    const card = document.querySelector('.login-card')
-    new MutationObserver((records) => {
-      for (const record of records) {
-        const classes = record.target instanceof HTMLElement ? record.target.className : ''
-        if (typeof classes === 'string' && classes.includes('login-panel')) {
-          window.__authTransitionClasses.push(classes)
-        }
+  await page.locator('.login-card').evaluate(card => {
+    window.__authTransitionPhases = []
+    card.addEventListener('transitionrun', event => {
+      if (event.propertyName !== 'opacity' || !event.target.classList.contains('login-panel')) return
+      for (const phase of ['leave', 'enter']) {
+        if (event.target.classList.contains(`login-panel-${phase}-active`)) window.__authTransitionPhases.push(phase)
       }
-    }).observe(card, { attributes: true, subtree: true, attributeFilter: ['class'] })
+    })
   })
 
   await page.getByRole('button', { name: 'Đăng ký ngay' }).click()
   await expect(page.getByRole('heading', { name: 'Đăng ký tài khoản' })).toBeVisible()
-
-  const transitionClasses = await page.evaluate(() => window.__authTransitionClasses)
-  expect(transitionClasses.some(value => value.includes('login-panel-leave-active'))).toBe(true)
-  expect(transitionClasses.some(value => value.includes('login-panel-enter-active'))).toBe(true)
+  await expect.poll(() => page.evaluate(() => window.__authTransitionPhases)).toEqual(['leave', 'enter'])
 })
 
 test('login shows the information checking message before success', async ({ page }) => {

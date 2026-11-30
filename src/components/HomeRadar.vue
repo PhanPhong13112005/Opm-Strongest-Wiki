@@ -37,6 +37,12 @@ const featuredItems = computed(() => ['CN', 'SEA'].map((serverCode) => {
   }
 }).filter(Boolean))
 
+// Timeline cards are chronological, while spotlight priority still follows the supplied order.
+const timelineServers = computed(() => props.servers.map(server => ({
+  ...server,
+  items: [...server.items].sort((a, b) => (a.calendarDay ?? 32) - (b.calendarDay ?? 32)),
+})))
+
 const releaseImageSizes = '(max-width: 700px) 66vw, (max-width: 1000px) 58vw, min(29vw, 405px)'
 const getReleaseImage = item => props.getCharacterImageSet(
   item.bannerImage || props.getCharacter(item.id).imageURL,
@@ -149,7 +155,7 @@ const getFactionAccent = (item) => {
           <div>!</div><h2>{{ t('home.noBannerData', { date: displayDate }) }}</h2><p>{{ t('home.comeBackLater') }}</p>
         </div>
 
-        <section v-for="serverGroup in servers" v-else :key="serverGroup.server" class="server-section" :data-server="serverGroup.server">
+        <section v-for="serverGroup in timelineServers" v-else :key="serverGroup.server" class="server-section" :data-server="serverGroup.server">
           <header class="server-heading">
             <span>{{ serverGroup.server }}</span>
             <div><small>SERVER TIMELINE</small><h2>{{ serverGroup.serverName }}</h2></div>

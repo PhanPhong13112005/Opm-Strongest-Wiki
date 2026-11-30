@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { catalogCount, childHistory } from './approved-production-contract.mjs'
 
 const id = '100320-urplus'
 const read = file => JSON.parse(fs.readFileSync(new URL('../../' + file, import.meta.url)))
@@ -34,7 +35,7 @@ const library = async page => {
   const menu = page.getByRole('button', { name: 'Mở menu', exact: true })
   if (await menu.isVisible()) await menu.click()
   await page.locator('nav:visible a[href="/characters"]').click()
-  await expect(page.getByTestId('character-count')).toHaveText('179/179')
+  await expect(page.getByTestId('character-count')).toHaveText(catalogCount)
   await expect(page.getByTestId('character-grid').locator('a')).toHaveCount(12)
 }
 const searchChild = async page => {
@@ -139,12 +140,28 @@ test('stale VI schedule response cannot replace a newer EN response', async ({ p
   await audit(page, info, errors)
 })
 
-test('I direct Child detail is usable while remote GET remains pending and Object.hasOwn is absent', async ({ page }, info) => {
+test('I direct Child detail avoids remote GET with complete local data and no Object.hasOwn', async ({ page }, info) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message))
   await faults(page, 'pending'); await page.addInitScript(() => { Object.hasOwn = undefined })
   await page.goto(`/character/${id}`); await expect(heading(page)).toBeVisible()
-  for (const date of ['01/10/2026', '01/12/2026', '01/02/2027', '01/04/2027']) await expect(page.getByText(date, { exact: true })).toBeVisible()
-  expect(await page.evaluate(() => window.__stalledGets.some(r => !r.end))).toBe(true)
+  for (const { date } of childHistory) await expect(page.getByText(date, { exact: true })).toBeVisible()
+  expect(await page.evaluate(id => window.__stalledGets.filter(record =>
+    new URL(record.url).pathname === '/api/characters/' + id), id)).toEqual([])
+  await audit(page, info, errors)
+})
+
+test('incomplete bundled Child detail stays visible while its fallback GET is pending', async ({ page }, info) => {
+  const errors = []; page.on('pageerror', error => errors.push(error.message))
+  const incomplete = read('public/character-details/vi/100320-urplus.json')
+  delete incomplete.baseStats
+  await page.route('**/character-details/vi/100320-urplus.json*', route => route.fulfill({ json: incomplete }))
+  await faults(page, 'pending')
+  await page.addInitScript(() => { Object.hasOwn = undefined })
+  await page.goto(`/character/${id}`)
+  await expect(heading(page)).toBeVisible()
+  for (const { date } of childHistory) await expect(page.getByText(date, { exact: true })).toBeVisible()
+  await expect.poll(() => page.evaluate(id => window.__stalledGets.filter(record =>
+    new URL(record.url).pathname === '/api/characters/' + id && !record.end).length, id)).toBe(1)
   await audit(page, info, errors)
 })
 

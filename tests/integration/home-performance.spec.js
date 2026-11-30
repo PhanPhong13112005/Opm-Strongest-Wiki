@@ -256,16 +256,20 @@ test('September two-spotlight fixture uses sharp responsive artwork without dupl
 })
 
 for (const width of [1440, 390]) for (const language of ['vi', 'en']) {
-  test(`verified October single spotlight remains complete: ${language} ${width}`, async ({ page }, testInfo) => {
+  test(`verified October CN and SEA spotlights remain complete: ${language} ${width}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 })
-    // Exercise the existing verified bundled schedule; do not manufacture a
-    // second October event to satisfy the multi-card benchmark above.
+    // Exercise both approved bundled spotlights with the schedule API unavailable.
     await page.route('**/api/release-schedule?*', route => route.fulfill({ status: 404, json: {} }))
     await page.goto('/?month=2026-10', { waitUntil: 'domcontentloaded' })
     if (language === 'en') await page.getByRole('button', { name: 'Language VI', exact: true }).click()
     await expect(page.locator('.month-switcher strong')).toHaveText('10 / 2026')
-    const spotlight = page.locator('.featured-card')
-    await expect(spotlight).toHaveCount(1)
+    const spotlights = page.locator('.featured-card')
+    await expect(spotlights).toHaveCount(2)
+    const spotlight = spotlights.and(page.locator('[data-server="CN"]'))
+    const seaSpotlight = spotlights.and(page.locator('[data-server="SEA"]'))
+    await expect(seaSpotlight).toHaveAttribute('data-character', '100316-urplus')
+    await expect(seaSpotlight.locator('h2')).toHaveText('Overgrown Rover')
+    await expect.poll(() => seaSpotlight.locator('img').evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true)
     await expect(spotlight).toHaveAttribute('data-character', '100320-urplus')
     await expect(spotlight.locator('h2')).toHaveText(language === 'vi' ? 'Đồng Đế' : 'Child Emperor')
     const image = spotlight.locator('img').first()
@@ -273,7 +277,42 @@ for (const width of [1440, 390]) for (const language of ['vi', 'en']) {
     expect(await image.evaluate(el => new URL(el.currentSrc).pathname)).toMatch(/\/Characters\/optimized\/100320-urplus-(?:360|600)\.webp$/)
     await expect(page.locator('.release-card[href="/character/100320-urplus"]')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
-    await page.screenshot({ path: testInfo.outputPath('october-single-spotlight.png'), fullPage: true })
+    await page.screenshot({ path: testInfo.outputPath('october-cn-sea-spotlights.png'), fullPage: true })
+  })
+}
+
+for (const width of [1440, 390]) for (const language of ['vi', 'en']) {
+  test(`December timeline sorts both servers by date: ${language} ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    const offline = width === 390
+    const staleServerRows = [
+      { server: 'CN', date: '2026-12-01', characterId: '100320-urplus', isReturn: true, sortOrder: 1 },
+      { server: 'SEA', date: '2026-12-15', characterId: '100316-urplus', isReturn: true, sortOrder: 2 },
+    ]
+    await page.route('**/api/release-schedule?*', route => offline
+      ? route.fulfill({ status: 503, json: {} })
+      : route.fulfill({ json: staleServerRows }))
+    const scheduleResponse = () => page.waitForResponse(response =>
+      response.url().includes('/api/release-schedule?') && response.status() === (offline ? 503 : 200))
+    await Promise.all([scheduleResponse(), page.goto('/?month=2026-12')])
+    if (language === 'en') {
+      await Promise.all([scheduleResponse(), page.getByRole('button', { name: 'Language VI', exact: true }).click()])
+    }
+
+    await expect(page.locator('.month-switcher strong')).toHaveText('12 / 2026')
+    for (const [server, [debut, comeback]] of [
+      ['CN', ['100322-urplus', '100320-urplus']],
+      ['SEA', ['blacksperm-urplus', '100316-urplus']],
+    ]) {
+      const cards = page.locator(`.server-section[data-server="${server}"] .release-card`)
+      await expect(cards).toHaveCount(2)
+      await expect(cards.nth(0)).toHaveAttribute('href', `/character/${debut}`)
+      await expect(cards.nth(0)).toContainText('01 / 12 / 2026')
+      await expect(cards.nth(0)).not.toHaveClass(/is-return/)
+      await expect(cards.nth(1)).toHaveAttribute('href', `/character/${comeback}`)
+      await expect(cards.nth(1)).toContainText('15 / 12 / 2026')
+      await expect(cards.nth(1)).toHaveClass(/is-return/)
+    }
   })
 }
 

@@ -279,7 +279,42 @@ public sealed class JsonDataSeederTests : IAsyncLifetime
         var result = await seeder.SeedAsync();
 
         Assert.Equal(expectedCharacterCount, result.Characters);
-        Assert.Equal(46, result.Events);
+        Assert.Equal(53, result.Events);
+
+        using var eventsDocument = System.Text.Json.JsonDocument.Parse(
+            await File.ReadAllTextAsync(Path.Combine(frontendDataPath, "events.json")));
+        var sourceEvents = eventsDocument.RootElement.EnumerateArray()
+            .ToDictionary(row => row.GetProperty("id").GetString()!, StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(53, sourceEvents.Count);
+        var seededEvents = await dbContext.Events.ToDictionaryAsync(row => row.Id);
+        Assert.Equal(sourceEvents.Keys.OrderBy(id => id), seededEvents.Keys.OrderBy(id => id));
+
+        var approvedMilestones = new (string Id, string CharacterId, string Server, string Date, string Kind)[]
+        {
+            ("phoenix-cn-2026-12-01", "100322-urplus", "CN", "2026-12-01", "debut"),
+            ("phoenix-cn-2027-02-01", "100322-urplus", "CN", "2027-02-01", "return"),
+            ("phoenix-sea-2027-04-01", "100322-urplus", "SEA", "2027-04-01", "debut"),
+            ("phoenix-sea-2027-06-01", "100322-urplus", "SEA", "2027-06-01", "return"),
+            ("child-emperor-cn-2026-12-15", "100320-urplus", "CN", "2026-12-15", "return"),
+            ("black-sperm-sea-2026-12-01", "blacksperm-urplus", "SEA", "2026-12-01", "debut"),
+            ("rover-sea-2026-12-15", "100316-urplus", "SEA", "2026-12-15", "return"),
+        };
+        foreach (var (id, characterId, server, date, kind) in approvedMilestones)
+        {
+            var source = sourceEvents[id];
+            Assert.Equal(characterId, source.GetProperty("characterId").GetString());
+            Assert.Equal(server, source.GetProperty("server").GetString());
+            Assert.Equal("planned", source.GetProperty("status").GetString());
+            Assert.Equal("milestone-only", source.GetProperty("datePrecision").GetString());
+            var seeded = seededEvents[id];
+            var milestoneDate = DateOnly.ParseExact(date, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+            Assert.Equal(milestoneDate, seeded.StartDate);
+            Assert.Equal(milestoneDate, seeded.EndDate);
+            Assert.Equal("main", seeded.Category);
+            Assert.Equal(source.GetProperty("titleEn").GetString(), seeded.TitleEn);
+            Assert.Contains($" — {server} {kind} (", seeded.TitleEn);
+        }
+
         Assert.Equal(33, result.MasteryTiers);
         Assert.Equal(10, result.Insignias);
         Assert.Equal(9, result.Backgears);

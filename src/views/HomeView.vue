@@ -369,6 +369,7 @@ const apiScheduleData = computed(() => {
       tagText: row.isReturn ? (isPurpleReturn ? 'text-[#b861ff]' : 'text-opm-red') : 'text-opm-gold',
       period: Number(day) <= 7 ? t('home.earlyMonth') : t('home.midMonth'),
       date: `${day} / ${monthNumber} / ${year}`,
+      calendarDay: Number(day),
       borderColor: row.isReturn ? (isPurpleReturn ? 'border-[#b861ff]' : 'border-opm-red') : 'border-opm-gold',
       shadowColor: row.isReturn ? (isPurpleReturn ? 'shadow-[0_0_15px_rgba(184,97,255,0.3)]' : 'shadow-glow-red') : 'shadow-glow-gold',
       sortOrder: row.sortOrder,

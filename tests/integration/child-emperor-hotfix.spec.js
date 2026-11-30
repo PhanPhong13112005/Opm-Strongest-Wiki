@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { catalogCount, childHistory } from './approved-production-contract.mjs'
 
 const id = '100320-urplus'
 const assets = [
@@ -20,15 +21,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     test(`Child catalog/search/detail remains complete with missing API record: ${language} ${viewport.width}`, async ({ page, baseURL }, testInfo) => {
       await page.setViewportSize(viewport)
       const live = new URL(baseURL).port === '5173'
-      const errors = [], apiResponses = [], writes = [], consoleMessages = []
+      const errors = [], apiRequests = [], writes = [], consoleMessages = []
       page.on('pageerror', error => errors.push(error.message))
       page.on('console', message => {
         if (message.type() === 'error' || message.type() === 'warning') consoleMessages.push({ type: message.type(), text: message.text(), location: message.location().url })
       })
-      page.on('response', response => {
-        if (response.url().includes(`/api/characters/${id}`)) apiResponses.push({ url: response.url(), status: response.status() })
-      })
       page.on('request', request => {
+        if (request.url().includes(`/api/characters/${id}`)) apiRequests.push(request.url())
         if (request.url().includes('api.opmwiki.app') && request.method() !== 'GET') writes.push(request.method())
       })
       if (!live) {
@@ -37,7 +36,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         await page.route('https://api.opmwiki.app/**', route => route.request().method() === 'GET' ? route.continue() : route.abort())
       }
       await page.goto('/characters')
-      await expect(page.getByTestId('character-count')).toHaveText('179/179')
+      await expect(page.getByTestId('character-count')).toHaveText(catalogCount)
       if (language === 'en') await page.getByRole('button', { name: 'Language VI', exact: true }).click()
       const name = language === 'vi' ? 'Đồng Đế' : 'Child Emperor'
       await page.getByPlaceholder(language === 'vi' ? 'Nhập tên nhân vật...' : 'Search character name...').fill(name)
@@ -55,16 +54,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect.poll(() => page.locator('img[fetchpriority="high"]').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true)
       expect(await page.locator('img[fetchpriority="high"]').evaluate(image => image.currentSrc)).toMatch(/100320-urplus-(360|600)\.webp/)
       for (const stat of ['683', /4[,.]095/, '173', '118']) await expect(page.getByText(stat, { exact: true }).first()).toBeVisible()
-      await expect(page.getByText('SS', { exact: true })).toBeVisible()
+      await expect(page.locator('.character-hero').getByText('SS', { exact: true })).toBeVisible()
       await expect.poll(() => page.locator('img[src^="/Class/Class_SS.png"]').evaluate(image=>image.complete && image.naturalWidth>0)).toBe(true)
       await expect(page.getByText(language === 'vi' ? 'Hạt Nhân Tấn Công — Sẵn Sàng Chiến Đấu' : 'Strike Core – Ready For Battle', { exact: true }).first()).toBeVisible()
-      await expect(page.getByText('01/10/2026', { exact: true })).toBeVisible()
-      await expect(page.getByText('01/12/2026', { exact: true })).toBeVisible()
-      await expect(page.getByText('01/02/2027', { exact: true })).toBeVisible()
-      await expect(page.getByText('01/04/2027', { exact: true })).toBeVisible()
+      for (const { date } of childHistory) await expect(page.getByText(date, { exact: true })).toBeVisible()
       await expect(page.getByTestId('history-evidence')).toHaveCount(0)
       await expect(page.getByText(language === 'vi' ? /^lịch sử$/i : /^history$/i).first()).toBeVisible()
-      await expect(page.getByText('15/12/2026', { exact: true })).toHaveCount(0)
+      await expect(page.getByText('01/12/2026', { exact: true })).toHaveCount(0)
       await page.screenshot({path:testInfo.outputPath('detail-info-history.png'),fullPage:true})
       const skills = page.getByTestId('character-skills')
       await skills.scrollIntoViewIfNeeded()
@@ -77,7 +73,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const basicName = language === 'vi' ? 'Cơ bản' : 'Basic'
       await expect(skills.getByRole('heading', { name: basicName, exact: true })).toBeVisible()
       await skills.getByRole('heading', { name: basicName, exact: true }).click()
-      await expect(skills.getByText(language === 'vi' ? 'Đang cập nhật mô tả.' : 'Updating.', { exact: true })).toBeVisible()
+      await expect(skills.getByText(language === 'vi'
+        ? 'Gây sát thương lên một mục tiêu đơn với 2 đòn liên tiếp, bằng 120% ATK.'
+        : 'Deals 120% ATK damage to a single target in 2 consecutive hits.', { exact: true })).toBeVisible()
       for (const [tab, skill] of language === 'vi'
         ? [['TUYỆT KĨ', 'Tuyệt kĩ'], ['NỘI TẠI', 'Bị động'], ['THỨC TỈNH', 'Nội tại Thức tỉnh']]
         : [['ULTIMATE', 'Ultimate'], ['PASSIVE', 'Passive'], ['AWAKENING', 'Awakened Passive']]) {
@@ -179,12 +177,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(skills).not.toContainText('Eccentric Power IV')
       await checkLayout(page)
       await page.screenshot({ path: testInfo.outputPath('detail-core.png'), fullPage: true })
-      await expect.poll(() => apiResponses.length).toBeGreaterThan(0)
-      expect(apiResponses.every(response => response.status === 404)).toBe(true)
+      expect(apiRequests).toEqual([])
       expect(errors).toEqual([])
       expect(consoleMessages.filter(message => message.type === 'warning')).toEqual([])
       expect(writes).toEqual([])
-      console.log(JSON.stringify({ live, language, viewport, apiResponses, pageErrors: errors, consoleMessages, productionWrites: writes }))
+      console.log(JSON.stringify({ live, language, viewport, apiRequests, pageErrors: errors, consoleMessages, productionWrites: writes }))
       await page.reload()
       if (language === 'en') await page.getByRole('button', { name: 'Language VI', exact: true }).click()
       await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
@@ -219,10 +216,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   test(`Child Core Lab exposes level zero without changing other heroes: ${viewport.width}`, async ({ page }, testInfo) => {
     await page.setViewportSize(viewport)
     await page.goto('/core-lab?hero=he_100320')
-    await expect(page.getByRole('heading', { level: 2 })).toContainText('Child Emperor')
+    await expect(page.getByRole('heading', { level: 2 })).toContainText('Đồng Đế')
     await expect(page.getByText('Chỉ số cộng thêm', { exact: true })).toBeVisible()
     await expect(page.getByText('Giant Soldier Power', { exact: true }).last()).toBeVisible()
-    await expect(page.locator('img[alt="Child Emperor"]').last()).toHaveAttribute('src', /Child Emperor \(URplus\)\/URplus\.png/)
+    const portrait = page.getByRole('img', { name: 'Đồng Đế', exact: true }).last()
+    await expect(portrait).toHaveAttribute('src', '/Core_Skill/Child_Emperor_URPlus/320_c.png')
+    await expect.poll(() => portrait.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true)
     await checkLayout(page)
     await page.screenshot({ path: testInfo.outputPath('core-lab.png'), fullPage: true })
   })
@@ -276,12 +275,7 @@ for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
       await page.goto('/?month=2026-09')
       if(language==='en') await page.getByRole('button',{name:'Language VI',exact:true}).click()
       let currentMonth=9
-      for (const event of [
-        {month:10,date:'01 / 10 / 2026',server:'CN',returning:false},
-        {month:12,date:'01 / 12 / 2026',server:'CN',returning:true},
-        {month:14,date:'01 / 02 / 2027',server:'SEA',returning:false},
-        {month:16,date:'01 / 04 / 2027',server:'SEA',returning:true},
-      ]) {
+      for (const event of childHistory) {
         while(currentMonth<event.month) {
           await page.getByRole('button',{name:/Tháng sau|Next Month/i}).click()
           currentMonth++
@@ -289,7 +283,7 @@ for (const viewport of [{width:1440,height:900},{width:390,height:844}]) {
         }
         const card=page.locator(`.release-card[href="/character/${id}"]`)
         await expect(card).toHaveCount(1)
-        await expect(card).toContainText(event.date)
+        await expect(card).toContainText(event.date.replaceAll('/', ' / '))
         await expect(card).toContainText(language==='vi'?'Dự kiến':'Planned')
         await expect(card.locator('xpath=ancestor::section[contains(@class,"server-section")]')).toHaveAttribute('data-server',event.server)
         if(event.returning) await expect(card).toHaveClass(/is-return/)

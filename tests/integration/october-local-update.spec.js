@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import fs from 'node:fs'
+import { catalogCount, childHistory, expectChildPartArtwork } from './approved-production-contract.mjs'
 const id = '100320-urplus'
 const layout = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
 
@@ -17,10 +18,22 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
       await expect(page.locator('.month-switcher strong')).toHaveText('10 / 2026')
       const feature=page.locator(`.featured-card[data-character="${id}"]`)
       await expect(feature).toHaveCSS('background-color','rgb(0, 0, 0)')
-      await expect(feature).toHaveCSS('clip-path','none')
-      const artwork=await feature.locator('.featured-card__visual img').evaluate(image=>({height:image.clientHeight,stage:image.parentElement.clientHeight,top:parseFloat(getComputedStyle(image).top)}))
-      expect(artwork.height).toBeLessThanOrEqual(artwork.stage*.91)
-      expect(artwork.top).toBeGreaterThan(0)
+      const sea=page.locator('.featured-card[data-server="SEA"]')
+      await expect(sea).toHaveAttribute('data-character','100316-urplus')
+      const desktop=viewport.width>700
+      await expect(feature).toHaveCSS('clip-path',desktop?'polygon(0px 0px, 100% 0px, 0px 100%)':'none')
+      await expect(sea).toHaveCSS('clip-path',desktop?'polygon(100% 0px, 100% 100%, 0px 100%)':'none')
+      const artwork=feature.locator('.featured-card__visual img')
+      await expect.poll(()=>artwork.evaluate(image=>image.complete&&image.naturalWidth>0)).toBe(true)
+      await expect(artwork).toHaveCSS('object-fit','contain')
+      const geometry=await artwork.evaluate(image=>({height:image.clientHeight,stage:image.parentElement.clientHeight,top:parseFloat(getComputedStyle(image).top)}))
+      expect(geometry.height/geometry.stage).toBeCloseTo(desktop ? 0.82 : 1,2)
+      expect(geometry.top/geometry.stage).toBeCloseTo(desktop ? -0.18 : 0,2)
+      const cnBox=await feature.boundingBox()
+      const seaBox=await sea.boundingBox()
+      if(desktop) expect(seaBox.y).toBeCloseTo(cnBox.y,0)
+      else expect(seaBox.y).toBeGreaterThanOrEqual(cnBox.y+cnBox.height)
+      await layout(page)
       await expect(page.locator(`.release-card[href="/character/${id}"]`)).toHaveCount(1)
       await page.screenshot({path:testInfo.outputPath('home-october.png'),fullPage:true})
       await page.getByRole('button',{name:/Tháng sau|Next Month/i}).click()
@@ -36,7 +49,7 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
 
       await page.goto('/characters')
       if(language==='en') await page.getByRole('button',{name:'Language VI',exact:true}).click()
-      await expect(page.getByTestId('character-count')).toHaveText('179/179')
+      await expect(page.getByTestId('character-count')).toHaveText(catalogCount)
       await page.getByPlaceholder(language==='vi'?'Nhập tên nhân vật...':'Search character name...').fill(language==='vi'?'Đồng Đế':'Child Emperor')
       await page.getByRole('button',{name:language==='vi'?'Tìm kiếm':'Search',exact:true}).click()
       const card=page.locator(`a[href="/character/${id}"]`)
@@ -48,7 +61,7 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
       await card.click()
       const hero=page.locator('.character-hero')
       await expect(hero).toHaveCSS('background-color','rgb(0, 0, 0)')
-      for(const date of ['01/10/2026','01/12/2026','01/02/2027','01/04/2027']) await expect(page.getByText(date,{exact:true})).toBeVisible()
+      for(const {date} of childHistory) await expect(page.getByText(date,{exact:true})).toBeVisible()
       await page.screenshot({path:testInfo.outputPath('detail-history.png'),fullPage:true})
       const skills=page.getByTestId('character-skills')
       await skills.scrollIntoViewIfNeeded()
@@ -72,11 +85,12 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
         await from.fill(String(start)); await to.fill(String(end))
         await expect(page.locator('[data-material-id="it_214001"]')).toHaveAttribute('data-material-amount',String(notes))
         await expect(page.locator('[data-material-id="0"]')).toHaveAttribute('data-material-amount',String(gold))
-        await expect(page.locator('[data-core-part]')).toHaveCount(6)
-        await expect(page.locator('[data-core-part] img')).toHaveCount(0)
-        await expect(page.locator('[data-material-image-status]')).toHaveCount(6)
+        await expectChildPartArtwork(page)
         await expect(page.locator('[data-core-resources]')).not.toContainText('?')
-        await expect(page.locator('[data-core-provenance]')).toContainText(language==='vi'?'Chưa xác minh':'unverified')
+        const pendingLevels=[1,17].filter(level=>level>start&&level<=end)
+        await expect(page.locator('[data-core-effect-pending]')).toHaveCount(pendingLevels.length)
+        for(const level of pendingLevels) await expect(page.locator('[data-core-level="'+level+'"] [data-core-effect-pending]'))
+          .toContainText(language==='vi'?'đang được xác minh':'being verified')
         await layout(page)
         await page.screenshot({path:testInfo.outputPath(`core-${start}-${end}.png`),fullPage:true})
       }
@@ -127,9 +141,12 @@ for(const width of [1440,390]) for(const language of ['vi','en']) {
     const matchesHero=async (expected)=>{
       const hero=page.locator('.featured-card').first()
       await expect(hero).toHaveAttribute('data-character',expected)
-      await expect.poll(()=>hero.locator('img').evaluate(image=>image.currentSrc)).toMatch(expected===id
-        ? /\/Characters\/optimized\/100320-urplus-(?:360|600)\.webp/
-        : /\/Characters\/Full_Background\/optimized\/homeless-emperor-urplus-\d+\.webp/)
+      const heroArtwork={
+        [id]:/\/Characters\/optimized\/100320-urplus-(?:360|600)\.webp/,
+        'homeless-emperor-urplus':/\/Characters\/Full_Background\/optimized\/homeless-emperor-urplus-\d+\.webp/,
+        '100322-urplus':/\/Characters\/optimized\/100322-urplus-(?:360|600)\.webp/,
+      }
+      await expect.poll(()=>hero.locator('img').evaluate(image=>image.currentSrc)).toMatch(heroArtwork[expected])
     }
     await expect(month).toHaveText('10 / 2026');await matchesHero(id)
     // Fast-forward fires an installed interval; a wall-clock-only replacement
@@ -151,8 +168,9 @@ for(const width of [1440,390]) for(const language of ['vi','en']) {
     await page.clock.fastForward(120_000)
     await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
     await expect(month).toHaveText('09 / 2026');await matchesHero('homeless-emperor-urplus')
-    await page.goto('/?month=2026-12');await expect(month).toHaveText('12 / 2026');await matchesHero(id)
-    await page.reload();await expect(month).toHaveText('12 / 2026')
+    await page.goto('/?month=2026-12');await expect(month).toHaveText('12 / 2026');await matchesHero('100322-urplus')
+    await expect(page.locator('.release-card[href="/character/100320-urplus"]')).toContainText('15 / 12 / 2026')
+    await page.reload();await expect(month).toHaveText('12 / 2026');await matchesHero('100322-urplus')
     await layout(page)
   })
 
@@ -187,11 +205,14 @@ for(const width of [1440,390]) for(const language of ['vi','en']) {
       await expect(page.locator('[data-material-id="it_214001"]')).toHaveAttribute('data-material-amount',String(notes))
       await expect(page.locator('[data-material-id="0"]')).toHaveAttribute('data-material-amount',String(gold))
     }
-    await expect(page.locator('[data-core-part]')).toHaveCount(6)
-    await expect(page.locator('[data-core-part] img')).toHaveCount(0)
-    await expect(page.locator('[data-core-steps]')).toContainText('19 → 20')
+    await expectChildPartArtwork(page)
     await page.locator('[data-core-level="17"]').scrollIntoViewIfNeeded()
     await page.screenshot({path:testInfo.outputPath('core-hidden-lv17.png'),fullPage:true})
+    // Verify the 19→20 quantities through the inputs; the standalone raw-step list is no longer displayed.
+    await from.fill('19')
+    await expect(to).toHaveValue('20')
+    await expect(page.locator('[data-material-id="it_214001"]')).toHaveAttribute('data-material-amount','4401')
+    await expect(page.locator('[data-material-id="0"]')).toHaveAttribute('data-material-amount','210000')
     await page.goto('/character/100320-urplus');await localized()
     const skills=page.getByTestId('character-skills')
     await skills.scrollIntoViewIfNeeded()

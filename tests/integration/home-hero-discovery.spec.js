@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test'
 for (const width of [1440, 390]) for (const [month, id, imagePattern] of [
   ['2026-09', 'homeless-emperor-urplus', /homeless-emperor-urplus-\d+\.webp/],
   ['2026-10', '100320-urplus', /100320-urplus-(?:360|600)\.webp/],
-  ['2026-11', 'homeless-emperor-urplus', /homeless-emperor-urplus-\d+\.webp/],
+  ['2026-11', '100321-urplus', /100321-urplus-artwork-600\.webp/],
+  ['2026-12', '100322-urplus', /100322-urplus-(?:360|600)\.webp/],
 ]) {
   test(`discovers only the selected hero before app entry: ${month} ${width}`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 844 })
@@ -71,5 +72,6 @@ test('hint follows Vietnam default on new document; selected month survives navi
   await page.getByRole('button', { name: /Tháng sau/i }).click()
   await expect(page.locator('.month-switcher strong')).toHaveText('01 / 2027')
   await page.reload()
-  await expect(page.locator('.featured-card').first()).toHaveAttribute('data-character', 'homeless-emperor-urplus')
+  await expect(page.locator('.featured-card[data-server="CN"]')).toHaveAttribute('data-character', '100321-urplus')
+  await expect(page.locator('.featured-card[data-server="SEA"]')).toHaveAttribute('data-character', 'homeless-emperor-urplus')
 })
