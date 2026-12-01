@@ -1,4 +1,16 @@
 {
+  "archiveNotice": {
+    "effectiveDate": "From January 1, 2027",
+    "title": "Thank you for being part of OpmWiki",
+    "summary": "I’ll stop developing OpmWiki and updating its character, skill, event, and release schedule information. I’ll be focusing my development work on a different field.",
+    "thanks": "Thank you for stopping by, whether to look up a skill or to leave a suggestion. Thank you to everyone who reported mistakes, double-checked release dates, or shared data. Each of those contributions helped make OpmWiki a reference I’m proud to share with the community.",
+    "access": "OpmWiki will stay online as an archive. Whenever you need to look something up in the existing data, you can still come back here.",
+    "signature": "With gratitude, the creator of OpmWiki",
+    "switchLanguage": "Switch to Vietnamese",
+    "close": "Close announcement",
+    "remember": "Don’t show again",
+    "continue": "Continue browsing"
+  },
   "communityReadOnly": {
     "message": "New forum posts and comments are temporarily disabled. Existing content remains available to read.",
     "checking": "Checking whether new content can be submitted. Existing content remains available to read.",

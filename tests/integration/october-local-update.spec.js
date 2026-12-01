@@ -112,8 +112,8 @@ for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
 for(const [iso,month] of [
   ['2026-09-30T17:00:00Z','10 / 2026'], ['2026-10-31T17:00:00Z','11 / 2026'],
   ['2026-12-31T16:59:59Z','12 / 2026'], ['2026-12-31T17:00:00Z','01 / 2027'],
-]) test(`Vietnam current Home month on new tab and reload ${iso}`,async ({browser})=>{
-  const context=await browser.newContext({timezoneId:'America/Los_Angeles'})
+]) test(`Vietnam current Home month on new tab and reload ${iso}`,async ({browser, storageState})=>{
+  const context=await browser.newContext({timezoneId:'America/Los_Angeles',storageState})
   const page=await context.newPage()
   try {
     await page.clock.install({time:new Date(iso)})

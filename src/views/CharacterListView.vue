@@ -5,7 +5,7 @@ import characterSummaries from '../data/characterSummaries.json'
 import CharacterCard from '../components/CharacterCard.vue'
 import { resolveCharacterClassPresentation } from '../utils/characterClassPresentation.js'
 import { safeAssetUrl } from '../utils/assetUrl'
-import { getCharacters, matchesCharacterSearch, compareLibraryFeatured } from '../services/characterApi'
+import { getCharacters, matchesCharacterSearch, compareLibraryRelease } from '../services/characterApi'
 
 const { t, locale } = useI18n()
 
@@ -97,16 +97,6 @@ const getTierBadgeClass = (tier) => {
   }
 }
 
-const parseReleaseDate = (value) => {
-  if (!value) return null
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value)
-  return match ? Date.UTC(Number(match[3]), Number(match[2]) - 1, Number(match[1])) : null
-}
-
-const getReleaseTime = (character) => parseReleaseDate(
-  character.releaseSea || character.releaseDate || character.releaseTrung,
-)
-
 const filteredLocalCharacters = computed(() => {
   const query = searchQuery.value.trim().toLowerCase()
 
@@ -125,17 +115,7 @@ const filteredLocalCharacters = computed(() => {
     }
     
     return !selectedClass.value || resolveCharacterClassPresentation(c, locale.value).classLevel === selectedClass.value
-  }).sort((left, right) => {
-    const featured = compareLibraryFeatured(left, right)
-    if (featured) return featured
-    const leftRelease = getReleaseTime(left)
-    const rightRelease = getReleaseTime(right)
-
-    if (leftRelease === null && rightRelease !== null) return 1
-    if (leftRelease !== null && rightRelease === null) return -1
-    if (leftRelease !== rightRelease) return rightRelease - leftRelease
-    return left.name.localeCompare(right.name, locale.value)
-  })
+  }).sort((left, right) => compareLibraryRelease(left, right, locale.value))
 })
 
 const classOptions = computed(() => [...new Map(localCharacters.value

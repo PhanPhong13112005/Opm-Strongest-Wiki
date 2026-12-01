@@ -4,6 +4,7 @@ import { RouterView, RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import GlobalDataLoader from './components/GlobalDataLoader.vue'
 import NotificationBell from './components/NotificationBell.vue'
+import ArchiveNotice from './components/ArchiveNotice.vue'
 import { pendingApiRequests } from './services/apiClient'
 import { authState, clearSession, hasRole, hasValidSession } from './services/authApi'
 
@@ -151,6 +152,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="site-shell min-h-screen" :aria-busy="isGlobalLoading">
     <GlobalDataLoader :active="isGlobalLoading" />
+    <ArchiveNotice @toggle-language="toggleLang" />
     <header class="site-header">
       <div class="site-header__signal">
         <div class="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6">

@@ -478,8 +478,8 @@ test('character pages restore local entries missing from a stale production API'
 
   assert.equal(reconciled.source, 'hybrid')
   assert.equal(reconciled.totalCount, charactersVi.length)
-  assert.equal(reconciled.items[0].id, '100321-urplus')
-  assert.equal(reconciled.items[1].id, phoenixId)
+  assert.equal(reconciled.items[0].id, phoenixId)
+  assert.equal(reconciled.items[1].id, '100321-urplus')
   assert.equal(reconciled.items[2].id, '100320-urplus')
   assert.ok(!staleApiItems.some(character => character.id === phoenixId))
   assert.ok(reconciled.items.some(character => character.id === 'homeless-emperor-urplus'))

@@ -164,7 +164,14 @@ const releaseTime = (character) => {
   return Number.isNaN(timestamp) ? null : timestamp
 }
 
-export const compareLibraryFeatured = (left, right) => Number(right.libraryFeatured === true) - Number(left.libraryFeatured === true)
+export const compareLibraryRelease = (left, right, language) => {
+  const leftRelease = releaseTime(left)
+  const rightRelease = releaseTime(right)
+  if (leftRelease === null && rightRelease !== null) return 1
+  if (leftRelease !== null && rightRelease === null) return -1
+  if (leftRelease !== rightRelease) return rightRelease - leftRelease
+  return left.name.localeCompare(right.name, language)
+}
 
 const fallbackCharacters = (localCharacters, query, searchCharacters = []) => {
   const alternateById = new Map(searchCharacters.map(character => [character.id, character]))
@@ -178,14 +185,7 @@ const fallbackCharacters = (localCharacters, query, searchCharacters = []) => {
     })
     .sort((left, right) => {
       if (query.sort === 'name_asc') return left.name.localeCompare(right.name)
-      const featured = compareLibraryFeatured(left, right)
-      if (featured) return featured
-      const leftRelease = releaseTime(left)
-      const rightRelease = releaseTime(right)
-      if (leftRelease === null && rightRelease !== null) return 1
-      if (leftRelease !== null && rightRelease === null) return -1
-      if (leftRelease !== rightRelease) return rightRelease - leftRelease
-      return left.name.localeCompare(right.name)
+      return compareLibraryRelease(left, right, query.language)
     })
 }
 

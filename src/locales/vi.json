@@ -1,4 +1,16 @@
 {
+  "archiveNotice": {
+    "effectiveDate": "Từ ngày 01/01/2027",
+    "title": "Cảm ơn vì đã đồng hành cùng OpmWiki",
+    "summary": "Tôi sẽ dừng phát triển OpmWiki và ngừng cập nhật thông tin về nhân vật, kỹ năng, sự kiện và lịch ra mắt. Tôi sẽ dành thời gian cho công việc phát triển ở một lĩnh vực khác.",
+    "thanks": "Cảm ơn bạn đã ghé qua, dù chỉ để tra một kỹ năng hay để gửi một lời góp ý. Cảm ơn những người đã báo lỗi, đối chiếu ngày ra mắt và chia sẻ dữ liệu. Từng đóng góp ấy đã giúp OpmWiki trở thành một nơi tra cứu mà tôi tự hào được chia sẻ với cộng đồng.",
+    "access": "OpmWiki vẫn mở như một kho tra cứu. Mỗi khi cần xem lại dữ liệu đã có, bạn vẫn có thể quay về đây.",
+    "signature": "Thân mến, người làm OpmWiki",
+    "switchLanguage": "Đổi sang tiếng Anh",
+    "close": "Đóng thông báo",
+    "remember": "Không hiển thị lại",
+    "continue": "Tiếp tục truy cập"
+  },
   "communityReadOnly": {
     "message": "Diễn đàn và bình luận đang tạm ngừng tiếp nhận nội dung mới. Bạn vẫn có thể xem các nội dung đã đăng.",
     "checking": "Đang kiểm tra khả năng gửi nội dung. Các nội dung đã đăng vẫn có thể xem được.",

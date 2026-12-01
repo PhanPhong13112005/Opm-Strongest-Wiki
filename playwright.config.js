@@ -14,6 +14,15 @@ export default defineConfig({
     baseURL: webUrl,
     channel: 'chrome',
     headless: true,
+    // Functional tests start after the visitor has dismissed the site notice.
+    // archive-notice.spec.js exercises first visits with fresh storage.
+    storageState: {
+      cookies: [],
+      origins: [{
+        origin: webUrl,
+        localStorage: [{ name: 'opmwiki:archive-notice:2027-01-01', value: 'dismissed' }],
+      }],
+    },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

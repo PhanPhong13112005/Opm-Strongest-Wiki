@@ -1,4 +1,4 @@
-import { assertPhoenixCatalog, assertPhoenixSchedule, phoenixId, previousJson, previousJsonBytes } from './helpers/phoenixReleaseExpectations.mjs'
+import { assertPhoenixCatalog, assertPhoenixSchedule, expectedLibrarySummaries, phoenixId, previousJson, previousJsonBytes } from './helpers/phoenixReleaseExpectations.mjs'
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import crypto from 'node:crypto';import test from 'node:test';import sharp from 'sharp';import{safeAssetUrl}from'../src/utils/assetUrl.js';
 import{assertOriginal179WithApprovedChildHistory,approvedGaleWithoutIcons,assertScheduleTransitionChain}from'./helpers/ownerReleaseExpectations.mjs';
 const root=path.resolve(import.meta.dirname,'..'),read=f=>JSON.parse(fs.readFileSync(path.join(root,f),'utf8')),raw=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex').toUpperCase(),review=read('tests/fixtures/urplus-image-revision.json');
@@ -10,7 +10,7 @@ test('revision preserves original179 logic and all non-icon gameplay, portrait/a
   if(f.endsWith('/characterSummaries.json')) {
     for(const lang of ['vi','en']) {
       assert.equal(current[lang].filter(row=>row.id===phoenixId).length,1);
-      assert.deepEqual(current[lang].filter(row=>row.id!==phoenixId),legacy[lang]);
+      assert.deepEqual(current[lang].filter(row=>row.id!==phoenixId),expectedLibrarySummaries(legacy[lang]));
     }
   } else if(f.endsWith('/homeCharacterSummaries.json')) {
     for(const lang of ['vi','en']) {
@@ -23,6 +23,12 @@ test('revision preserves original179 logic and all non-icon gameplay, portrait/a
     assert.equal(phoenix.preferLocalDetail,true);
     assert.deepEqual(old,legacy);
   }
+} else if (['src/locales/vi.json','src/locales/en.json'].includes(f)) {
+  // Compare the original locale bytes after removing only the new notice block.
+  const source = raw(f).toString('utf8');
+  const withoutNotice = source.replace(/^(\{\r?\n)  "archiveNotice": \{[\s\S]*?\r?\n  \},\r?\n/, '$1');
+  assert.notEqual(withoutNotice, source);
+  assert.equal(sha(Buffer.from(withoutNotice)), h, f);
 } else assert.equal(sha(raw(f)),h,f);}for(const file of ['characters.json','characters_en.json']){const rows=read('src/data/'+file);assertPhoenixCatalog(rows,file==='characters_en.json'?'en':'vi');}for(const[lang,f]of[['vi','characters.json'],['en','characters_en.json']]){const rows=read('src/data/'+f);assertOriginal179WithApprovedChildHistory(rows.filter(row=>row.id!==phoenixId),lang);const nc=structuredClone(rows.find(x=>x.id==='100321-urplus'));for(const s of nc.skills)delete s.icon;assert.deepEqual(nc,approvedGaleWithoutIcons(lang));}const material=read('src/data/coreMaterialCosts.json');assert.equal(material.characters?.['100320-urplus']?.milestoneIconMappingStatus??material['100320-urplus']?.milestoneIconMappingStatus??JSON.stringify(material).includes('INCONCLUSIVE'),true);});
 test('approved transparent representative and unconfirmed awakening variants and owner-added c1/c2/c3 cannot become runtime level/effect mappings',()=>{assert.equal(sha(raw('public/Core_Skill/Child_Emperor_URPlus/320_c.png')),review.active_child_core_sha256);assert.equal(sha(raw('public/Skill/Child Emperor (URplus)/he_100320_ur_plus__awaken1.png')),review.active_child_awaken_sha256);for(const n of ['1','2','3']){assert.equal(fs.existsSync(path.join(root,`public/Core_Skill/Child_Emperor_URPlus/320_c${n}.png`)),false);assert.equal(JSON.stringify(read('src/data/coreLab.json')).includes(`320_c${n}.png`),false);}assert.equal(review.pending_child_images.length,4);});
 test('both Keepsake image identities stay mapped with pending Gale effects/unlock and owner-confirmed Super Ultimate existence',async()=>{const m=read('src/data/characterPresentation.json');assert.match(m['100320-urplus'].keepsakeIcon,/Child Emperor/);assert.match(m['100321-urplus'].keepsakeIcon,/Gale Wind & Hellfire Flame/);const status=m['100321-urplus'].keepsakeImageReview;assert.equal(status.identity,'OWNER_CONFIRMED');assert.equal(status.superUltimate,'OWNER_CONFIRMED_EXISTS');for(const k of ['effects','unlockCondition'])assert.equal(status[k],'PENDING');for(const id of ['100320-urplus','100321-urplus'])assert.equal((await sharp(raw('public'+m[id].keepsakeIcon)).metadata()).format,'png');});

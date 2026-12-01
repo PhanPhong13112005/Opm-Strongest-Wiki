@@ -192,12 +192,13 @@ test('home declares Be Vietnam Pro directly without an intermediate Inter swap',
   expect(fontAudit.interRequests).toEqual([])
 })
 
-test('September two-spotlight fixture uses sharp responsive artwork without duplicate boot-shell transfer', async ({ browser }) => {
+test('September two-spotlight fixture uses sharp responsive artwork without duplicate boot-shell transfer', async ({ browser, storageState }) => {
   for (const viewport of [
     { name: 'desktop', width: 1440, height: 900, deviceScaleFactor: 1, minimumDensity: 1 },
     { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 3, minimumDensity: 2.5 },
   ]) {
     const context = await browser.newContext({
+      storageState,
       viewport: { width: viewport.width, height: viewport.height },
       deviceScaleFactor: viewport.deviceScaleFactor,
     })
@@ -335,7 +336,7 @@ test('home keeps VI, EN and direct routes healthy with responsive artwork', asyn
 
 const profileRuns = Number(process.env.HOME_PERF_PROFILE_RUNS || 0)
 if (profileRuns > 0) {
-  test('collects repeatable cold Home profiles', async ({ browser }) => {
+  test('collects repeatable cold Home profiles', async ({ browser, storageState }) => {
     test.setTimeout(600_000)
     const targetUrl = process.env.HOME_PERF_TARGET_URL || '/'
     const label = process.env.HOME_PERF_LABEL || 'local'
@@ -347,6 +348,7 @@ if (profileRuns > 0) {
       const samples = []
       for (let run = 0; run < profileRuns; run += 1) {
         const context = await browser.newContext({
+          storageState,
           viewport: { width: profile.width, height: profile.height },
           deviceScaleFactor: profile.deviceScaleFactor,
         })
@@ -447,13 +449,14 @@ if (profileRuns > 0) {
 const fontScenarioTarget = process.env.HOME_FONT_SCENARIO_TARGET
 const expectOptimizedFontChain = process.env.HOME_FONT_EXPECT_OPTIMIZED !== '0'
 if (fontScenarioTarget) {
-  test('validates slow, blocked, warm-cache, VI and EN font scenarios', async ({ browser }) => {
+  test('validates slow, blocked, warm-cache, VI and EN font scenarios', async ({ browser, storageState }) => {
     test.setTimeout(180_000)
     const results = []
 
     for (const scenario of ['slow-font', 'blocked-font', 'warm-cache', 'warm-cache-desktop', 'vi', 'en']) {
       const desktop = scenario === 'warm-cache-desktop'
       const context = await browser.newContext({
+        storageState,
         viewport: desktop ? { width: 1440, height: 900 } : { width: 390, height: 844 },
         deviceScaleFactor: desktop ? 1 : 3,
       })
@@ -540,10 +543,11 @@ if (visualBaselineUrl && visualOptimizedUrl) {
     { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 3 },
     { name: 'desktop', width: 1440, height: 900, deviceScaleFactor: 1 },
   ]) {
-    test(`font-only final render matches baseline at ${viewport.name}`, async ({ browser }) => {
+    test(`font-only final render matches baseline at ${viewport.name}`, async ({ browser, storageState }) => {
       const screenshots = []
       for (const target of [visualBaselineUrl, visualOptimizedUrl]) {
         const context = await browser.newContext({
+          storageState,
           viewport: { width: viewport.width, height: viewport.height },
           deviceScaleFactor: viewport.deviceScaleFactor,
           reducedMotion: 'reduce',

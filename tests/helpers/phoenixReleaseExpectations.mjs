@@ -38,6 +38,15 @@ export function assertPhoenixSchedule(rows) {
   return oldRows
 }
 
+export function expectedLibrarySummaries(previousRows) {
+  return previousRows.map(row => {
+    if (row.id !== '100321-urplus') return row
+    const { libraryFeatured, ...summary } = row
+    assert.equal(libraryFeatured, true)
+    return { ...summary, releaseTrung: '01/11/2026', releaseSea: '15/03/2027' }
+  })
+}
+
 export function assertPhoenixCatalog(rows, language) {
   const previous = previousJson(language === 'en' ? 'src/data/characters_en.json' : 'src/data/characters.json')
   assert.equal(previous.length, 180)
